@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="brandondam.dev">
+	<rect width="64" height="64" rx="13" fill="#14181b" />
+	<rect x="14" y="18" width="36" height="3.5" rx="1.75" fill="#fbfaf7" />
+	<rect x="14" y="30.5" width="24" height="3.5" rx="1.75" fill="#fbfaf7" />
+	<rect x="14" y="43" width="30" height="3.5" rx="1.75" fill="#6fb6b9" />
+</svg>
