@@ -119,7 +119,9 @@
 			<h2 class="mt-4 text-2xl font-semibold tracking-tight sm:text-[2rem]">{c.ai.title}</h2>
 			<p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted">{c.ai.intro}</p>
 
-			<div class="mt-10 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-2">
+			<div
+				class="mt-10 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3"
+			>
 				{#each c.ai.cards as card, i (String(i))}
 					<article class="group bg-surface p-6 sm:p-7">
 						<div class="flex items-center gap-2">

@@ -124,31 +124,43 @@ const fr: Copy = {
 		kicker: '01 — Le différenciateur',
 		title: 'Comment je travaille avec l’IA',
 		intro:
-			"Pas de démo, pas de promesse : des garde-fous qui laissent une trace. Tout ce qui suit est dans le dépôt public d'OwnCycle, vérifiable fichier par fichier.",
+			"Pas de démo, pas de promesse : des garde-fous qui laissent une trace. Tout ce qui suit vit dans le dépôt d'OwnCycle — je l'ouvre en entretien, fichier par fichier.",
 		cards: [
 			{
 				tag: 'AGENTS',
 				title: 'Sous-agents à permissions explicites',
 				body:
-					"Quatre agents scopés — lecture, écriture, tests, sécurité — chacun avec un bloc de permissions allow/deny écrit à la main. Déléguer est un contrat, pas une confiance implicite."
+					"Quatre agents scopés dans OpenCode CLI — scout en lecture seule, worker par tranches verticales, edge-case-tester limité à tests/**, security-reviewer sans shell — chacun avec un bloc allow/deny écrit à la main. Déléguer est un contrat, pas une confiance implicite."
+			},
+			{
+				tag: 'REVUE',
+				title: 'Revue croisée multi-modèles',
+				body:
+					"Implémentation déléguée dans OpenCode, revue d'architecture et de diff dans Google Antigravity. Après chaque délégation : git status, git diff, puis un autre modèle relit. Un audit du même modèle n'a jamais été la seule barrière."
 			},
 			{
 				tag: 'CI',
-				title: 'Revue de sécurité PR automatisée en CI',
+				title: 'Revue de sécurité PR en CI',
 				body:
 					"Un reviewer LLM tourne dans GitHub Actions avec deux codes de sortie distincts : 2 = constat bloquant, 1 = l'outil n'a pas pu tourner. Le script du reviewer est extrait de la base de confiance, donc une PR venue d'un fork ne peut pas exécuter le sien avec la clé API."
 			},
 			{
-				tag: 'TRACE',
-				title: 'Journal de défauts IA datés',
+				tag: 'MCP',
+				title: 'MCP navigateur & E2E en production',
 				body:
-					'18 erreurs réelles consignées dans docs/ai-log.md, chacune avec la façon dont elle a été captée et la règle ajoutée ensuite — d’une KEK toute-zéro acceptée depuis .env.example à une regex e-mail quadratique à 387 ms sur 16 Ko.'
+					"Un serveur MCP pilote mon navigateur : l'agent ouvre la pull request et ne clique jamais sur Fusionner. Le même canal sert à l'inspection E2E sur l'application en production — c'est là qu'un P2022 a été capté dans les logs Vercel, pas dans un test local."
 			},
 			{
-				tag: 'ADR',
-				title: '21 ADRs & boucles de validation',
+				tag: 'TRACE',
+				title: '18 défauts IA journalisés & 21 ADRs',
 				body:
-					"21 décisions d'architecture écrites, dont une fonctionnalité livrée puis annulée avec son raisonnement. Règle de clôture : une tâche n'est cochée que si elle passe sur les tests d'intégration PostgreSQL et que je peux l'expliquer sans aide."
+					'18 erreurs réelles dans docs/ai-log.md, chacune datée avec la façon dont elle a été captée et la règle durable ajoutée ensuite — plus 21 décisions d’architecture, dont une fonctionnalité livrée puis annulée avec son raisonnement.'
+			},
+			{
+				tag: 'HARNAIS',
+				title: 'Expérimentation mesurée & portabilité',
+				body:
+					"Deux changements de harnais — Hermes, puis DSH, puis OpenCode — sans perdre une règle du dépôt : elles vivent dans AGENTS.md, pas dans l'outil. Le modèle principal a été arrêté sur une suite de 9 tâches, pas au ressenti."
 			}
 		]
 	},
@@ -156,11 +168,11 @@ const fr: Copy = {
 		kicker: '02 — Travaux livrés',
 		title: 'Trois projets, trois niveaux de preuve',
 		intro:
-			'Un produit en production avec du code public, une étude de cas outillée, et une livraison d’équipe.',
+			'Un produit en production avec un dépôt que j’ouvre en entretien, une étude de cas outillée, et une livraison d’équipe.',
 		items: [
 			{
 				id: 'owncycle',
-				badge: 'En production · code public',
+				badge: 'En production · dépôt sur demande',
 				name: 'OwnCycle',
 				subtitle: 'Suivi de cycle axé sur la vie privée, avec partage partenaire optionnel et révocable.',
 				summary:
@@ -180,11 +192,11 @@ const fr: Copy = {
 					'Le chevauchement de périodes est rendu impossible par le moteur, pas par du code applicatif : btree_gist + EXCLUDE USING gist ("userId" WITH =, daterange(...) WITH &&).',
 					'Verrou FOR NO KEY UPDATE par propriétaire : un count() + create() dans une transaction laissait encore dépasser le cap. L’acceptation d’invitation est maintenant atomique et un double-accept est impossible.',
 					'Journal d’audit chaîné par SHA-256 (sequence + prevHash) : verifyAuditChain() détecte l’édition interne, l’échange de lignes et la suppression au milieu — limites documentées, dont la troncature de queue.',
-					'70 fichiers de tests, CI en 9 étapes sur un PostgreSQL 17 éphémère, et la revue de sécurité IA ci-dessus dans le même pipeline.'
+					'70 fichiers de tests, une chaîne CI GitHub Actions sur un PostgreSQL 17 éphémère, et la revue de sécurité IA ci-dessus dans le même pipeline.'
 				],
 				links: [
 					{ label: 'owncycle.brandondam.dev', href: 'https://owncycle.brandondam.dev' },
-					{ label: 'github.com/MyWaterBottle/owncycle', href: 'https://github.com/MyWaterBottle/owncycle' }
+					{ label: 'Dépôt privé · accès en entretien', href: '#contact' }
 				]
 			},
 			{
@@ -198,7 +210,7 @@ const fr: Copy = {
 				stack: ['React 19', 'TypeScript', 'Vite', 'FastAPI', 'SQLModel', 'Playwright'],
 				highlights: [
 					'Les compétences sont une barrière dure : l’outil suggère, un humain assigne. Rien dans l’interface ne peut contourner la règle.',
-					'364 tests automatisés — 118 backend, 246 frontend — plus un scénario Playwright de bout en bout sur l’assignation.',
+					'Plus de 360 tests automatisés, backend et frontend, plus un scénario Playwright de bout en bout sur l’assignation.',
 					'Livré avec un rapport de découverte de 444 lignes : cartographie de l’état actuel sur six systèmes, analyse d’options, limites de périmètre explicites, et un test de données en lecture seule sur 20 à 50 commandes.',
 					'Le rapport se déclare lui-même brouillon de discussion, non approuvé — et liste les affirmations qu’il refuse de faire.'
 				],
@@ -221,7 +233,7 @@ const fr: Copy = {
 					'Cypress'
 				],
 				highlights: [
-					'Standards de taille de PR qui ont supprimé les conflits de fusion sur un dépôt partagé par 11 personnes.',
+					'Standards de taille de PR qui ont réduit les conflits de fusion sur un dépôt partagé par 11 personnes.',
 					'Trois environnements Docker Compose et une suite Cypress de bout en bout.',
 					'Travail à l’intérieur d’un pipeline CI en 5 étapes écrit par des coéquipiers : je m’y conformais et je révisais les PR, je ne l’ai pas écrit.'
 				],
@@ -284,7 +296,14 @@ const fr: Copy = {
 			{ label: 'Langages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML / CSS'] },
 			{
 				label: 'Frontend',
-				items: ['React 19 (hooks)', 'Next.js 16 (App Router)', 'Vite', 'Tailwind CSS', 'Zod']
+				items: [
+					'React 19 (hooks)',
+					'Next.js 16 (App Router)',
+					'Svelte 5 / SvelteKit',
+					'Vite',
+					'Tailwind CSS',
+					'Zod'
+				]
 			},
 			{
 				label: 'Backend & API',
@@ -308,15 +327,19 @@ const fr: Copy = {
 					'Tailscale',
 					'GitHub Actions',
 					'Vercel',
+					'Cloudflare Pages',
 					'Cloudflare DNS'
 				]
 			},
 			{
 				label: 'IA appliquée',
 				items: [
-					'OpenCode',
-					'Sous-agents à permissions explicites',
-					'Revue de code LLM en CI',
+					'OpenCode (CLI + app)',
+					'Google Antigravity',
+					'MCP navigateur',
+					'Sous-agents allow/deny',
+					'Revue croisée multi-modèles',
+					'Revue LLM en CI',
 					'ADRs'
 				]
 			},
@@ -327,7 +350,7 @@ const fr: Copy = {
 		kicker: '05 — Contact',
 		title: 'Prochaine étape',
 		body:
-			'Le CV en PDF, le code public, et une application live. Si vous voulez me tester sur la partie technique, c’est là que je suis le plus à l’aise.',
+			'Le CV en PDF, le produit en production, et le dépôt que j’ouvre en entretien. Si vous voulez me tester sur la partie technique, c’est là que je suis le plus à l’aise.',
 		email: EMAIL,
 		github: 'GitHub · MyWaterBottle',
 		cv: 'Télécharger le CV (PDF)'
@@ -370,42 +393,54 @@ const en: Copy = {
 		kicker: '01 — The differentiator',
 		title: 'How I work with AI',
 		intro:
-			'No demo, no promises: guardrails that leave a trail. Everything below lives in OwnCycle’s public repository, verifiable file by file.',
+			'No demo, no promises: guardrails that leave a trail. Everything below lives in OwnCycle’s repository — I open it in the interview, file by file.',
 		cards: [
 			{
 				tag: 'AGENTS',
 				title: 'Sub-agents with explicit permissions',
 				body:
-					'Four scoped agents — read, write, tests, security — each with a hand-written allow/deny permission block. Delegation is a contract, not implicit trust.'
+					'Four scoped agents in OpenCode CLI — a read-only scout, a worker on vertical slices, an edge-case tester restricted to tests/**, a shell-less security reviewer — each with a hand-written allow/deny block. Delegation is a contract, not implicit trust.'
+			},
+			{
+				tag: 'REVIEW',
+				title: 'Cross-model review',
+				body:
+					'Implementation delegated in OpenCode, architecture and diff review in Google Antigravity. After every delegation: git status, git diff, then a different model reads it. A same-model audit has never been the only gate.'
 			},
 			{
 				tag: 'CI',
-				title: 'Automated PR security review in CI',
+				title: 'PR security review in CI',
 				body:
 					'An LLM reviewer runs in GitHub Actions with two distinct exit codes: 2 = blocking finding, 1 = the tool could not run. The reviewer script is extracted from the trusted base, so a fork PR cannot run its own copy with the API key.'
 			},
 			{
-				tag: 'TRACE',
-				title: 'A dated log of AI defects',
+				tag: 'MCP',
+				title: 'Browser MCP & production E2E',
 				body:
-					'18 real failures recorded in docs/ai-log.md, each with how it was caught and the rule added afterwards — from an all-zero KEK accepted from .env.example to a quadratic email regex at 387 ms on 16 KB.'
+					'A browser MCP server drives my own browser: the agent opens the pull request and never clicks Merge. The same channel does live E2E inspection of the production app — that is where a P2022 was caught, in the Vercel logs, not in a local test.'
 			},
 			{
-				tag: 'ADR',
-				title: '21 ADRs and validation loops',
+				tag: 'TRACE',
+				title: '18 logged AI defects & 21 ADRs',
 				body:
-					'21 written architecture decisions, including a feature shipped and then reverted with its reasoning. Closing rule: a task is only ticked when it passes the PostgreSQL integration tests and I can explain it unaided.'
+					'18 real failures in docs/ai-log.md, each dated with how it was caught and the durable rule added afterwards — plus 21 architecture decisions, including a feature shipped and then reverted with its reasoning.'
+			},
+			{
+				tag: 'HARNESS',
+				title: 'Measured experimentation & portability',
+				body:
+					'Two harness swaps — Hermes, then DSH, then OpenCode — without losing a single repo rule: the rules live in AGENTS.md, not in the tool. The main model was settled on a 9-task suite, not on a feeling.'
 			}
 		]
 	},
 	projects: {
 		kicker: '02 — Shipped work',
 		title: 'Three projects, three levels of proof',
-		intro: 'A production product with public code, an instrumented case study, and a team delivery.',
+		intro: 'A production product whose repository I open in the interview, an instrumented case study, and a team delivery.',
 		items: [
 			{
 				id: 'owncycle',
-				badge: 'In production · public code',
+				badge: 'In production · repo on request',
 				name: 'OwnCycle',
 				subtitle: 'A privacy-first cycle tracker, with optional and revocable partner sharing.',
 				summary:
@@ -425,11 +460,11 @@ const en: Copy = {
 					'Overlapping periods are made impossible by the engine, not by application code: btree_gist + EXCLUDE USING gist ("userId" WITH =, daterange(...) WITH &&).',
 					'Per-owner FOR NO KEY UPDATE locking: a count() + create() inside a transaction still let the cap overflow. Invite acceptance is now atomic and a double-accept is impossible.',
 					'SHA-256 hash-chained audit log (sequence + prevHash): verifyAuditChain() detects interior edits, row swaps and middle deletions — with documented limits, tail truncation included.',
-					'70 test files, a 9-step CI gate on ephemeral PostgreSQL 17, and the AI security review above in the same pipeline.'
+					'70 test files, a GitHub Actions pipeline on ephemeral PostgreSQL 17, and the AI security review above in the same pipeline.'
 				],
 				links: [
 					{ label: 'owncycle.brandondam.dev', href: 'https://owncycle.brandondam.dev' },
-					{ label: 'github.com/MyWaterBottle/owncycle', href: 'https://github.com/MyWaterBottle/owncycle' }
+					{ label: 'Private repo · access on request', href: '#contact' }
 				]
 			},
 			{
@@ -443,7 +478,7 @@ const en: Copy = {
 				stack: ['React 19', 'TypeScript', 'Vite', 'FastAPI', 'SQLModel', 'Playwright'],
 				highlights: [
 					'Skills are a hard gate: the tool suggests, a human assigns. Nothing in the interface can route around the rule.',
-					'364 automated tests — 118 backend, 246 frontend — plus an end-to-end Playwright scenario on assignment.',
+					'360+ automated tests, backend and frontend, plus an end-to-end Playwright scenario on assignment.',
 					'Shipped alongside a 444-line discovery report: current-state map across six systems, options analysis, explicit scope limits, and a read-only data test on 20–50 orders.',
 					'The report calls itself a draft for discussion, not approved — and lists the claims it refuses to make.'
 				],
@@ -466,7 +501,7 @@ const en: Copy = {
 					'Cypress'
 				],
 				highlights: [
-					'PR sizing standards that removed merge conflicts on a repository shared by 11 people.',
+					'PR sizing standards that reduced merge conflicts on a repository shared by 11 people.',
 					'Three Docker Compose environments and an end-to-end Cypress suite.',
 					'Worked inside a 5-step CI pipeline written by teammates: I conformed to it and reviewed PRs, I did not write it.'
 				],
@@ -529,7 +564,14 @@ const en: Copy = {
 			{ label: 'Languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML / CSS'] },
 			{
 				label: 'Frontend',
-				items: ['React 19 (hooks)', 'Next.js 16 (App Router)', 'Vite', 'Tailwind CSS', 'Zod']
+				items: [
+					'React 19 (hooks)',
+					'Next.js 16 (App Router)',
+					'Svelte 5 / SvelteKit',
+					'Vite',
+					'Tailwind CSS',
+					'Zod'
+				]
 			},
 			{
 				label: 'Backend & API',
@@ -550,15 +592,19 @@ const en: Copy = {
 					'Tailscale',
 					'GitHub Actions',
 					'Vercel',
+					'Cloudflare Pages',
 					'Cloudflare DNS'
 				]
 			},
 			{
 				label: 'Applied AI',
 				items: [
-					'OpenCode',
-					'Sub-agents with explicit permissions',
-					'LLM code review in CI',
+					'OpenCode (CLI + app)',
+					'Google Antigravity',
+					'Browser MCP',
+					'Allow/deny sub-agents',
+					'Cross-model review',
+					'LLM review in CI',
 					'ADRs'
 				]
 			},
@@ -569,7 +615,7 @@ const en: Copy = {
 		kicker: '05 — Contact',
 		title: 'Next step',
 		body:
-			'The PDF CV, the public code, and a live application. If you want to test me on the technical side, that is where I am most comfortable.',
+			'The PDF CV, the product in production, and the repository I open in the interview. If you want to test me on the technical side, that is where I am most comfortable.',
 		email: EMAIL,
 		github: 'GitHub · MyWaterBottle',
 		cv: 'Download the CV (PDF)'
