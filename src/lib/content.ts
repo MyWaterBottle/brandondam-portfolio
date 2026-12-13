@@ -57,12 +57,12 @@ export const meta: Record<Lang, { title: string; description: string }> = {
 	fr: {
 		title: 'Brandon Dam — Développeur full stack · Montréal',
 		description:
-			'Développeur full stack à Montréal. Un produit en production, des agents IA cadrés par des règles écrites, et des machines Linux que d’autres utilisent.'
+			'Développeur full stack à Montréal. Tout le monde peut générer un prototype avec l’IA ; je livre du code maintenable, sécurisé dès le jour 1 et mesuré en production — un produit live, des agents cadrés par des règles écrites, des machines Linux que d’autres utilisent.'
 	},
 	en: {
 		title: 'Brandon Dam — Full stack developer · Montréal',
 		description:
-			'Full stack developer in Montréal. A live product, AI agents constrained by written rules, and Linux machines other people rely on.'
+			'Full stack developer in Montréal. Anyone can generate a prototype with AI; I ship maintainable code, secured from day one and measured in production — a live product, agents held to written rules, Linux machines other people rely on.'
 	}
 };
 
@@ -85,8 +85,8 @@ export const hero = {
 		en: 'Full stack developer — TypeScript, React, Node, PostgreSQL'
 	},
 	lead: {
-		fr: 'Je livre en production. Je code avec des agents IA cadrés par des règles écrites.',
-		en: 'I ship to production. I code with AI agents held in check by written rules.'
+		fr: 'Tout le monde peut générer un prototype par IA. Je livre du code maintenable, sécurisé dès le jour 1 et mesuré en production.',
+		en: 'Anyone can generate a prototype with AI. I ship maintainable code, secured from day one and measured in production.'
 	},
 	ctas: {
 		primary: { fr: 'Voir OwnCycle', en: 'See OwnCycle' },
@@ -97,7 +97,7 @@ export const hero = {
 };
 
 export const heroStats: Stat[] = [
-	{ value: '139', label: { fr: 'commits', en: 'commits' } },
+	{ value: '1 413', label: { fr: 'tests verts', en: 'green tests' } },
 	{ value: '70', label: { fr: 'fichiers de tests', en: 'test files' } },
 	{ value: '25', label: { fr: 'PR fusionnées', en: 'merged PRs' } },
 	{ value: '21', label: { fr: 'ADRs', en: 'ADRs' } },
@@ -244,7 +244,7 @@ export const pipeline = {
 		'Google Antigravity',
 		'MCP navigateur',
 		'Hermes → DSH → OpenCode',
-		{ fr: 'benchmark 9 tâches', en: '9-task benchmark' }
+		{ fr: 'coût IA 4–6× moindre · 9 tâches', en: 'AI cost 4–6× lower · 9 tasks' }
 	] as (string | T)[]
 };
 
@@ -259,7 +259,7 @@ export const owncycle = {
 	},
 	stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Vitest'],
 	strip: [
-		{ value: '139', label: { fr: 'commits', en: 'commits' } },
+		{ value: '1 413', label: { fr: 'tests verts', en: 'green tests' } },
 		{ value: '25', label: { fr: 'PR', en: 'PRs' } },
 		{ value: '10', label: { fr: 'migrations', en: 'migrations' } },
 		{ value: '21', label: { fr: 'ADRs', en: 'ADRs' } }
@@ -311,13 +311,17 @@ export const owncycle = {
 			id: 'ci',
 			label: 'CI & IA',
 			claim: {
-				fr: '70 fichiers de tests, Postgres 17 éphémère, revue de sécurité LLM.',
-				en: '70 test files, ephemeral Postgres 17, LLM security review.'
+				fr: '1 413 tests verts, Postgres 17 éphémère, revue de sécurité LLM.',
+				en: '1,413 green tests, ephemeral Postgres 17, LLM security review.'
 			},
-			receipt: ['exit 2 → blocking · exit 1 → tool failed', 'P2022 capté en prod, pas en local'],
+			receipt: [
+				'exit 2 → blocking · exit 1 → tool failed',
+				'P2022 + regex 387 ms captés en prod, pas en local',
+				'permissions partenaire → refus 404, zéro fuite'
+			],
 			note: {
-				fr: 'Un P2022 a été capté en production, pas dans un test local.',
-				en: 'A P2022 was caught in production, not in a local test.'
+				fr: 'Le P2022 et la regex quadratique ont été trouvés en production, pas en local.',
+				en: 'The P2022 and the quadratic regex were found in production, not locally.'
 			}
 		}
 	] as CaseTab[],
@@ -335,8 +339,8 @@ export const projects = {
 		badge: { fr: 'Étude de cas · dépôt privé', en: 'Case study · private repo' },
 		name: { fr: 'Planificateur de capacité', en: 'Capacity planner' },
 		line: {
-			fr: 'React + FastAPI. Services purs, aucun SQL hors de la couche données.',
-			en: 'React + FastAPI. Pure services, no SQL outside the data layer.'
+			fr: 'React + FastAPI. Services purs, aucun SQL hors de la couche données ; le rapport de 444 lignes dit aussi ce qu’il ne faut pas construire.',
+			en: 'React + FastAPI. Pure services, no SQL outside the data layer; the 444-line report also says what not to build.'
 		},
 		minis: [
 			{ value: '360+', label: { fr: 'tests', en: 'tests' } },
@@ -397,7 +401,7 @@ export const infra = {
 	metrics: [
 		{ value: '4', label: { fr: 'serveurs', en: 'servers' } },
 		{ value: '12', label: { fr: 'utilisateurs', en: 'users' } },
-		{ value: '8,7 → 2,12 Go', label: { fr: 'RSS', en: 'RSS' } },
+		{ value: '−75 %', label: { fr: 'RAM au repos (8,7 → 2,12 Go)', en: 'idle RAM (8.7 → 2.12 GB)' } },
 		{ value: '0', label: { fr: 'port d’admin public', en: 'public admin port' } }
 	] as Mini[],
 	note: { fr: 'Pas de dépôt public : mes machines, pas une démo.', en: 'No public repo: my machines, not a demo.' }
