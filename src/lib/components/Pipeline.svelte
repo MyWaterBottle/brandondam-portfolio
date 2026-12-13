@@ -1,7 +1,6 @@
 <script lang="ts">
-	import { pipeline, OWNCYCLE_REPO, type T } from '$lib/content';
+	import { pipeline, OWNCYCLE_REPO } from '$lib/content';
 	import { t } from '$lib/state/ui.svelte';
-	import GlowField from './GlowField.svelte';
 
 	const nodes = pipeline.nodes;
 	let active = $state(0);
@@ -20,19 +19,13 @@
 		const list = (event.currentTarget as HTMLElement).closest('[role="tablist"]');
 		list?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next]?.focus();
 	}
-
-	function txt(item: string | T): string {
-		return typeof item === 'string' ? item : t(item);
-	}
 </script>
 
-<section id="pipeline" class="band band--elev" aria-labelledby="pipe-title">
-	<GlowField variant="glow--low" />
-
+<section id="workflow" class="band band--elev" aria-labelledby="wf-title">
 	<div class="wrap">
 		<div class="section-head">
-			<p class="kicker"><b>{pipeline.num}</b> / {t(pipeline.kicker)}</p>
-			<h2 class="h2" id="pipe-title">{t(pipeline.title)}</h2>
+			<p class="kicker">{t(pipeline.kicker)}</p>
+			<h2 class="h2" id="wf-title">{t(pipeline.title)}</h2>
 			<p class="deck">{t(pipeline.deck)}</p>
 		</div>
 
@@ -41,7 +34,7 @@
 				<div
 					class="rail hidden md:grid"
 					role="tablist"
-					aria-label={t(pipeline.labels.rule)}
+					aria-label={t(pipeline.title)}
 					style={`--p:${pct}`}
 				>
 					<div class="rail-track" aria-hidden="true"></div>
@@ -60,8 +53,8 @@
 							onclick={() => (active = i)}
 							onkeydown={(event) => onkeydown(event, i)}
 						>
-							<span class="pnode-dot">{node.num}</span>
-							<span class="pnode-name">{node.name}</span>
+							<span class="pnode-dot" aria-hidden="true"></span>
+							<span class="pnode-name">{t(node.name)}</span>
 							<span class="pnode-sub">{t(node.sub)}</span>
 						</button>
 					{/each}
@@ -76,10 +69,10 @@
 								aria-expanded={active === i}
 								onclick={() => (active = i)}
 							>
-								<span class="step-num">{node.num}</span>
+								<span class="step-num" aria-hidden="true"></span>
 								<span>
-									<span class="step-title">{node.name}</span>
-									<span class="step-sub"> — {t(node.sub)}</span>
+									<span class="step-title">{t(node.name)}</span>
+									<span class="step-sub"> · {t(node.sub)}</span>
 								</span>
 							</button>
 							<div class="step-body">
@@ -89,12 +82,6 @@
 								</div>
 							</div>
 						</div>
-					{/each}
-				</div>
-
-				<div class="strip">
-					{#each pipeline.strip as item, i (i)}
-						<b>{txt(item)}</b>
 					{/each}
 				</div>
 			</div>
@@ -132,5 +119,7 @@
 				{/each}
 			</div>
 		</div>
+
+		<p class="body pipe-note">{t(pipeline.note)}</p>
 	</div>
 </section>

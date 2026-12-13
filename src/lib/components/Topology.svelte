@@ -9,7 +9,7 @@
 <section id="infra" class="band" aria-labelledby="infra-title">
 <div class="wrap">
 	<div class="section-head">
-		<p class="kicker"><b>{infra.num}</b> / {t(infra.kicker)}</p>
+		<p class="kicker">{t(infra.kicker)}</p>
 		<h2 class="h2" id="infra-title">{t(infra.title)}</h2>
 		<p class="deck">{t(infra.deck)}</p>
 	</div>
@@ -99,8 +99,8 @@
 
 			<ol class="sr-only">
 				<li>{t(d.internet)} → {t(d.firewall)} ({t(d.firewallSub)})</li>
-				<li>{t(d.vps)} — {t(d.vpsSub)}</li>
-				<li>{t(d.home)} — {t(d.homeSub)}</li>
+				<li>{t(d.vps)} : {t(d.vpsSub)}</li>
+				<li>{t(d.home)} : {t(d.homeSub)}</li>
 				<li>{t(d.admin)}</li>
 				<li>{t(d.operator)} → {t(d.wake)} → {t(d.home)}</li>
 			</ol>
@@ -109,34 +109,34 @@
 		<div class="topo-mobile">
 			<div class="flow-mobile">
 				<div class="flow-step">
-					<span class="flow-idx">01</span>
+					<span class="flow-idx" aria-hidden="true">→</span>
 					<div>
 						<div class="flow-title">{t(d.internet)}</div>
-						<div class="flow-sub">{t(d.firewall)} — {t(d.firewallSub)}</div>
+						<div class="flow-sub">{t(d.firewall)} · {t(d.firewallSub)}</div>
 					</div>
 				</div>
 				<div class="flow-step">
-					<span class="flow-idx">02</span>
+					<span class="flow-idx" aria-hidden="true">→</span>
 					<div>
 						<div class="flow-title">{t(d.vps)}</div>
 						<div class="flow-sub">{t(d.vpsSub)}</div>
 					</div>
 				</div>
 				<div class="flow-step">
-					<span class="flow-idx">03</span>
+					<span class="flow-idx" aria-hidden="true">→</span>
 					<div>
 						<div class="flow-title">{t(d.home)}</div>
 						<div class="flow-sub">{t(d.homeSub)}</div>
 					</div>
 				</div>
 				<div class="flow-step">
-					<span class="flow-idx">↳</span>
+					<span class="flow-idx" aria-hidden="true">↳</span>
 					<div>
 						<div class="flow-sub">{t(d.admin)}</div>
 					</div>
 				</div>
 				<div class="flow-step">
-					<span class="flow-idx">↳</span>
+					<span class="flow-idx" aria-hidden="true">↳</span>
 					<div>
 						<div class="flow-sub">{t(d.operator)} → {t(d.wake)} · {t(d.wakeSub)}</div>
 					</div>

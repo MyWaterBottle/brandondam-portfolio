@@ -1,8 +1,10 @@
 <script lang="ts">
-	import { owncycle, OWNCYCLE_URL, OWNCYCLE_REPO } from '$lib/content';
+	import { projects, owncycle, OWNCYCLE_URL, OWNCYCLE_REPO } from '$lib/content';
 	import { t } from '$lib/state/ui.svelte';
-	import GlowField from './GlowField.svelte';
 	import OwnCycleMockup from './OwnCycleMockup.svelte';
+
+	const cap = projects.capacity;
+	const dw = projects.dwella;
 
 	const tabs = owncycle.tabs;
 	let active = $state(0);
@@ -29,7 +31,7 @@
 			});
 			last = match.index + match[0].length;
 		}
-		if (last < line.length) out.push({ text: line.slice(last), cls: '' });
+		if (last < line.length) out.push({ text: line.slice(last, line.length), cls: '' });
 		return out;
 	}
 
@@ -49,11 +51,9 @@
 </script>
 
 <section id="projets" class="band" aria-labelledby="oc-title">
-	<GlowField variant="glow--low" />
-
 	<div class="wrap">
 		<div class="section-head section-head--tight">
-			<p class="kicker"><b>{owncycle.num}</b> / {t(owncycle.kicker)}</p>
+			<p class="kicker">{t(projects.kicker)}</p>
 		</div>
 
 		<div class="cs-grid">
@@ -69,10 +69,8 @@
 
 				<div class="stat-strip">
 					{#each owncycle.strip as stat (stat.label.fr)}
-						<div>
-							<b>{stat.value}</b>
-							<span>{t(stat.label)}</span>
-						</div>
+						<b>{stat.value}</b>
+						<span>{t(stat.label)}</span>
 					{/each}
 				</div>
 			</div>
@@ -92,7 +90,7 @@
 					{/each}
 				</div>
 
-				<div class="tabs" role="tablist" aria-label="OwnCycle deep dive">
+				<div class="tabs" role="tablist" aria-label="OwnCycle">
 					{#each tabs as tab, i (tab.id)}
 						<button
 							type="button"
@@ -144,6 +142,73 @@
 					</a>
 				</div>
 			</div>
+		</div>
+
+		<div class="section-head section-head--tight projects-sub">
+			<h2 class="h2" id="bento-title">{t(projects.sub)}</h2>
+		</div>
+
+		<div class="bento">
+			<article class="tile bento-a">
+				<div class="tile-pad">
+					<span class="badge badge--quiet">{t(cap.badge)}</span>
+					<h3 class="h3">{t(cap.name)}</h3>
+					<p class="note">{t(cap.line)}</p>
+
+					<div class="minis">
+						{#each cap.minis as mini (mini.label.fr)}
+							<div class="mini">
+								<span class="mini-num">{mini.value}</span>
+								<span class="mini-label">{t(mini.label)}</span>
+							</div>
+						{/each}
+					</div>
+
+					<svg
+						class="gate"
+						viewBox="0 0 240 34"
+						preserveAspectRatio="xMinYMid meet"
+						fill="none"
+						aria-hidden="true"
+					>
+						<g stroke="currentColor" stroke-width="1.2">
+							<rect x="2" y="4" width="30" height="6" rx="3" />
+							<rect x="2" y="14" width="30" height="6" rx="3" />
+							<rect x="2" y="24" width="30" height="6" rx="3" />
+							<path d="M32 7h18l24 10M32 17h42M32 27h18l24-10M74 17h26" />
+						</g>
+						<g data-on="true" stroke="currentColor" stroke-width="1.4">
+							<rect x="100" y="11" width="52" height="12" rx="6" />
+							<rect x="162" y="10" width="34" height="14" rx="7" />
+						</g>
+						<path class="gate-arrow" d="M156 17l-5-3.2v6.4z" fill="currentColor" opacity="0.6" />
+					</svg>
+
+					<div class="tile-foot">
+						<a class="link" href="#contact">
+							{t(cap.cta)}
+							<span aria-hidden="true">→</span>
+						</a>
+					</div>
+				</div>
+			</article>
+
+			<article class="tile bento-b">
+				<div class="tile-pad">
+					<span class="badge badge--quiet">{t(dw.badge)}</span>
+					<h3 class="h3">{dw.name}</h3>
+					<p class="note">{t(dw.line)}</p>
+
+					<div class="minis">
+						{#each dw.minis as mini (mini.label.fr)}
+							<div class="mini">
+								<span class="mini-num">{mini.value}</span>
+								<span class="mini-label">{t(mini.label)}</span>
+							</div>
+						{/each}
+					</div>
+				</div>
+			</article>
 		</div>
 	</div>
 </section>

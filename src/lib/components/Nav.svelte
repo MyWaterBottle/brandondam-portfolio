@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { nav, CV_PATH } from '$lib/content';
-	import { t } from '$lib/state/ui.svelte';
+	import { nav } from '$lib/content';
+	import { t, cv } from '$lib/state/ui.svelte';
 	import LangToggle from './LangToggle.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 </script>
@@ -20,7 +20,7 @@
 
 		<div class="nav-right">
 			<LangToggle />
-			<a class="pill pill--solid pill--sm" href={CV_PATH}>{t(nav.cv)}</a>
+			<a class="pill pill--solid pill--sm" href={cv()}>{t(nav.cv)}</a>
 			<ThemeToggle />
 		</div>
 	</div>

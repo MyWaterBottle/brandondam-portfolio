@@ -81,7 +81,7 @@
 			</span>
 			<span>
 				<span class="oc-note-title">{t(mock.noteTitle)}</span>
-				<span class="oc-note-body">— {t(mock.noteBody)}</span>
+				<span class="oc-note-body">· {t(mock.noteBody)}</span>
 			</span>
 		</div>
 		<div class="oc-share">

@@ -15,8 +15,7 @@ export interface Stat {
 
 export interface PipelineNode {
 	id: string;
-	num: string;
-	name: string;
+	name: T;
 	sub: T;
 	rule: T;
 	blocks: T;
@@ -46,7 +45,11 @@ export interface FlowChip {
 	label: T;
 }
 
-export const CV_PATH = '/Thirdbridge-Developpeur-Fullstack-Brandon-Dam.pdf';
+export const CV_PATHS: Record<Lang, string> = {
+	fr: '/Brandon-Dam-CV-FR.pdf',
+	en: '/Brandon-Dam-CV-EN.pdf'
+};
+
 export const GITHUB_URL = 'https://github.com/MyWaterBottle';
 export const EMAIL = 'brandon.dam@hotmail.com';
 export const OWNCYCLE_URL = 'https://owncycle.brandondam.dev';
@@ -55,22 +58,22 @@ export const SITE_REPO = 'https://github.com/MyWaterBottle/brandondam-portfolio'
 
 export const meta: Record<Lang, { title: string; description: string }> = {
 	fr: {
-		title: 'Brandon Dam — Développeur full stack · Montréal',
+		title: 'Brandon Dam · Développeur full stack · Montréal',
 		description:
-			'Développeur full stack à Montréal. Tout le monde peut générer un prototype avec l’IA ; je livre du code maintenable, sécurisé dès le jour 1 et mesuré en production — un produit live, des agents cadrés par des règles écrites, des machines Linux que d’autres utilisent.'
+			'Développeur full stack à Montréal. J’ai livré OwnCycle en production : frontend React, backend Node et PostgreSQL, bien testé et déployé pour de vrai.'
 	},
 	en: {
-		title: 'Brandon Dam — Full stack developer · Montréal',
+		title: 'Brandon Dam · Full stack developer · Montréal',
 		description:
-			'Full stack developer in Montréal. Anyone can generate a prototype with AI; I ship maintainable code, secured from day one and measured in production — a live product, agents held to written rules, Linux machines other people rely on.'
+			'Full stack developer in Montréal. I shipped OwnCycle to production: React frontend, Node and PostgreSQL backend, tested and actually deployed.'
 	}
 };
 
 export const nav: { links: NavLink[]; cv: T; langLabel: string } = {
 	links: [
-		{ label: { fr: 'Pipeline', en: 'Pipeline' }, href: '#pipeline' },
-		{ label: { fr: 'Projets', en: 'Work' }, href: '#projets' },
+		{ label: { fr: 'Projets', en: 'Projects' }, href: '#projets' },
 		{ label: { fr: 'Infra', en: 'Infra' }, href: '#infra' },
+		{ label: { fr: 'Workflow IA', en: 'AI workflow' }, href: '#workflow' },
 		{ label: { fr: 'Contact', en: 'Contact' }, href: '#contact' }
 	],
 	cv: { fr: 'CV (PDF)', en: 'CV (PDF)' },
@@ -78,15 +81,15 @@ export const nav: { links: NavLink[]; cv: T; langLabel: string } = {
 };
 
 export const hero = {
-	eyebrow: { fr: 'MONTRÉAL · FR / EN', en: 'MONTRÉAL · FR / EN' },
+	eyebrow: { fr: 'Montréal · FR / EN', en: 'Montréal · FR / EN' },
 	name: 'Brandon Dam',
 	role: {
-		fr: 'Développeur full stack — TypeScript, React, Node, PostgreSQL',
-		en: 'Full stack developer — TypeScript, React, Node, PostgreSQL'
+		fr: 'Développeur full stack · TypeScript, React, Node, PostgreSQL',
+		en: 'Full stack developer · TypeScript, React, Node, PostgreSQL'
 	},
 	lead: {
-		fr: 'Tout le monde peut générer un prototype par IA. Je livre du code maintenable, sécurisé dès le jour 1 et mesuré en production.',
-		en: 'Anyone can generate a prototype with AI. I ship maintainable code, secured from day one and measured in production.'
+		fr: 'Je construis des apps full stack en TypeScript, React, Node et PostgreSQL : bien testées, sécurisées, et déployées pour de vrai.',
+		en: 'I build full stack apps in TypeScript, React, Node and PostgreSQL: tested, secure, and running in production.'
 	},
 	ctas: {
 		primary: { fr: 'Voir OwnCycle', en: 'See OwnCycle' },
@@ -95,14 +98,6 @@ export const hero = {
 	},
 	live: { fr: 'LIVE', en: 'LIVE' }
 };
-
-export const heroStats: Stat[] = [
-	{ value: '1 413', label: { fr: 'tests verts', en: 'green tests' } },
-	{ value: '70', label: { fr: 'fichiers de tests', en: 'test files' } },
-	{ value: '25', label: { fr: 'PR fusionnées', en: 'merged PRs' } },
-	{ value: '21', label: { fr: 'ADRs', en: 'ADRs' } },
-	{ value: '18', label: { fr: 'défauts IA', en: 'AI defects' } }
-];
 
 export const mock = {
 	appName: 'OwnCycle',
@@ -132,15 +127,18 @@ export const mock = {
 };
 
 export const pipeline = {
-	kicker: { fr: 'GARDE-FOUS', en: 'GUARDRAILS' },
-	num: '02',
+	kicker: { fr: 'Workflow IA', en: 'AI workflow' },
 	title: {
 		fr: 'Six étapes entre une idée et un merge',
 		en: 'Six steps from an idea to a merge'
 	},
 	deck: {
-		fr: 'Chaque étape a une permission écrite. Cliquez : la règle et la preuve.',
-		en: 'Every step has a written permission. Click: the rule and the proof.'
+		fr: 'Chaque étape suit une règle écrite. Clique sur une étape pour la voir.',
+		en: 'Every step follows a written rule. Click a step to see it.'
+	},
+	note: {
+		fr: 'Chaque défaut trouvé par la revue IA devient une règle écrite dans ai-log.md. Le modèle est choisi sur un benchmark de 9 tâches, à un coût d’inférence 4–6× moindre.',
+		en: 'Every defect found by the AI review becomes a written rule in ai-log.md. The model is picked on a 9-task benchmark, at 4–6× lower inference cost.'
 	},
 	labels: {
 		rule: { fr: 'Règle', en: 'Rule' },
@@ -149,69 +147,64 @@ export const pipeline = {
 	},
 	nodes: [
 		{
-			id: 'scout',
-			num: '01',
-			name: 'SCOUT',
-			sub: { fr: 'lecture seule', en: 'read-only' },
+			id: 'read',
+			name: { fr: 'Lecture seule', en: 'Read-only' },
+			sub: { fr: 'diagnostic', en: 'diagnosis' },
 			rule: {
-				fr: 'allow: Read, Grep, Glob, git status · deny: Write, Edit, Bash',
+				fr: 'allow : Read, Grep, Glob, git status · deny : Write, Edit, Bash',
 				en: 'allow: Read, Grep, Glob, git status · deny: Write, Edit, Bash'
 			},
 			blocks: {
-				fr: 'Aucune écriture possible : le diagnostic reste un diagnostic.',
-				en: 'No write path at all: the diagnosis stays a diagnosis.'
+				fr: 'Il ne peut pas écrire : il lit et analyse, c’est tout.',
+				en: 'It cannot write anything: it only reads and diagnoses.'
 			},
 			proof: { fr: 'AGENTS.md', en: 'AGENTS.md' }
 		},
 		{
-			id: 'worker',
-			num: '02',
-			name: 'WORKER',
-			sub: { fr: 'tranche verticale', en: 'vertical slice' },
+			id: 'build',
+			name: { fr: 'Implémentation', en: 'Build' },
+			sub: { fr: 'une feature à la fois', en: 'one feature at a time' },
 			rule: {
-				fr: 'Une tranche à la fois. Après chaque délégation : git status, puis git diff.',
-				en: 'One slice at a time. After every delegation: git status, then git diff.'
+				fr: 'Une feature à la fois. Après chaque tâche déléguée : git status, puis git diff.',
+				en: 'One feature at a time. After each delegated task: git status, then git diff.'
 			},
 			blocks: {
 				fr: 'Un lot de changements que personne n’a lu.',
 				en: 'A batch of changes nobody has read.'
 			},
-			proof: { fr: '25 PR fusionnées', en: '25 merged PRs' }
+			proof: { fr: 'revue de diff avant chaque merge', en: 'diff review before every merge' }
 		},
 		{
-			id: 'edge',
-			num: '03',
-			name: 'EDGE TESTER',
+			id: 'tests',
+			name: { fr: 'Tests', en: 'Tests' },
 			sub: { fr: 'tests/**', en: 'tests/**' },
 			rule: {
 				fr: 'Écrit uniquement dans tests/**.',
 				en: 'Writes inside tests/** only.'
 			},
 			blocks: {
-				fr: 'Un test rendu vert en touchant au code de production.',
+				fr: 'Un test qui devient vert parce qu’on a touché au code de production.',
 				en: 'A test turned green by touching production code.'
 			},
-			proof: { fr: '70 fichiers de tests', en: '70 test files' }
+			proof: { fr: 'tests/**', en: 'tests/**' }
 		},
 		{
-			id: 'sec',
-			num: '04',
-			name: 'SEC REVIEWER',
+			id: 'security',
+			name: { fr: 'Revue sécurité', en: 'Security review' },
 			sub: { fr: 'sans shell', en: 'no shell' },
 			rule: {
 				fr: 'Aucun accès shell. Revue de sécurité sur chaque PR.',
 				en: 'No shell access. Security review on every PR.'
 			},
 			blocks: {
-				fr: 'Un reviewer avec un shell sur une PR non fiable.',
-				en: 'A reviewer holding a shell on an untrusted PR.'
+				fr: 'Un reviewer avec un shell sur une PR pas fiable.',
+				en: 'A reviewer with shell access on an untrusted PR.'
 			},
-			proof: { fr: 'workflow du dépôt', en: 'repository workflow' }
+			proof: { fr: 'revue de sécurité par LLM en CI', en: 'LLM security review in CI' }
 		},
 		{
 			id: 'cross',
-			num: '05',
-			name: 'CROSS-MODEL',
+			name: { fr: 'Revue croisée', en: 'Cross-review' },
 			sub: { fr: 'second modèle', en: 'second model' },
 			rule: {
 				fr: 'Implémentation dans OpenCode, revue de diff dans Antigravity.',
@@ -221,77 +214,62 @@ export const pipeline = {
 				fr: 'Un audit fait par le modèle qui a écrit le code, seul.',
 				en: 'An audit done only by the model that wrote the code.'
 			},
-			proof: { fr: '21 ADRs', en: '21 ADRs' }
+			proof: { fr: 'revue de diff par un second modèle', en: 'diff review by a second model' }
 		},
 		{
-			id: 'gate',
-			num: '06',
-			name: 'CI GATE',
+			id: 'ci',
+			name: { fr: 'CI', en: 'CI' },
 			sub: { fr: 'exit 2 / exit 1', en: 'exit 2 / exit 1' },
 			rule: {
-				fr: 'exit 2 = constat bloquant. exit 1 = l’outil n’a pas pu tourner.',
+				fr: 'exit 2 = problème bloquant. exit 1 = l’outil n’a pas tourné.',
 				en: 'exit 2 = blocking finding. exit 1 = the tool could not run.'
 			},
 			blocks: {
-				fr: 'Un échec d’outil déguisé en succès.',
+				fr: 'Un échec d’outil qui passe pour un succès.',
 				en: 'A tool failure dressed up as a pass.'
 			},
 			proof: { fr: 'docs/ai-log.md', en: 'docs/ai-log.md' }
 		}
-	] as PipelineNode[],
-	strip: [
-		'OpenCode CLI',
-		'Google Antigravity',
-		'MCP navigateur',
-		'Hermes → DSH → OpenCode',
-		{ fr: 'coût IA 4–6× moindre · 9 tâches', en: 'AI cost 4–6× lower · 9 tasks' }
-	] as (string | T)[]
+	] as PipelineNode[]
 };
 
 export const owncycle = {
-	kicker: { fr: 'ÉTUDE DE CAS', en: 'CASE STUDY' },
-	num: '03',
 	badge: { fr: 'En production · code public', en: 'Live · public code' },
 	name: 'OwnCycle',
 	thesis: {
-		fr: 'Suivi de cycle privé, partage partenaire révocable. Du schéma de données au déploiement.',
-		en: 'Private cycle tracking, revocable partner sharing. From data schema to deployment.'
+		fr: 'Suivi de cycle privé, partage partenaire révocable, du schéma de données jusqu’au deploy.',
+		en: 'Private cycle tracking, revocable partner sharing, from the data schema all the way to deploy.'
 	},
 	stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Vitest'],
-	strip: [
-		{ value: '1 413', label: { fr: 'tests verts', en: 'green tests' } },
-		{ value: '25', label: { fr: 'PR', en: 'PRs' } },
-		{ value: '10', label: { fr: 'migrations', en: 'migrations' } },
-		{ value: '21', label: { fr: 'ADRs', en: 'ADRs' } }
-	] as Stat[],
+	strip: [{ value: '1 413', label: { fr: 'tests verts', en: 'green tests' } }] as Stat[],
 	tabs: [
 		{
 			id: 'crypto',
-			label: 'Crypto',
+			label: 'Chiffrement',
 			claim: {
 				fr: 'Chiffrement enveloppe : une clé par utilisateur, un IV unique.',
 				en: 'Envelope encryption: one key per user, a unique IV.'
 			},
 			receipt: ['KEK v1 → DEK(user) · AAD(userId, period)', 'rotateKek() → DEK réenveloppées · 0 réécriture'],
 			note: {
-				fr: 'rotateKek() réenveloppe les DEK sans réécrire une ligne de données.',
-				en: 'rotateKek() rewraps DEKs without rewriting a single data row.'
+				fr: 'rotateKek() change la clé maître sans réécrire les données.',
+				en: 'rotateKek() changes the master key without rewriting the data.'
 			}
 		},
 		{
 			id: 'invariants',
-			label: 'Invariants',
+			label: 'Postgres',
 			claim: {
-				fr: 'Le chevauchement est impossible par le moteur, pas par le code.',
-				en: 'Overlap is impossible by the engine, not by application code.'
+				fr: 'C’est Postgres qui empêche le chevauchement, pas le code.',
+				en: 'Postgres itself makes overlap impossible, not the app code.'
 			},
 			receipt: [
 				'btree_gist + EXCLUDE USING gist (',
 				'  "userId" WITH =, daterange(…) WITH && )'
 			],
 			note: {
-				fr: 'La règle vit dans Postgres : aucun chemin applicatif ne peut la contourner.',
-				en: 'The rule lives in Postgres: no application path can route around it.'
+				fr: 'La règle est dans Postgres : aucun chemin dans le code ne peut la contourner.',
+				en: 'The rule lives in Postgres: no code path can route around it.'
 			}
 		},
 		{
@@ -303,16 +281,16 @@ export const owncycle = {
 			},
 			receipt: ['SELECT … FOR NO KEY UPDATE', '→ double-accept impossible'],
 			note: {
-				fr: 'Acceptation atomique : un double-accept est impossible.',
-				en: 'Atomic acceptance: a double-accept is impossible.'
+				fr: 'L’acceptation est atomique : impossible d’accepter deux fois.',
+				en: 'Acceptance is atomic: you cannot accept twice.'
 			}
 		},
 		{
 			id: 'ci',
-			label: 'CI & IA',
+			label: 'CI',
 			claim: {
-				fr: '1 413 tests verts, Postgres 17 éphémère, revue de sécurité LLM.',
-				en: '1,413 green tests, ephemeral Postgres 17, LLM security review.'
+				fr: 'Postgres 17 éphémère, revue de sécurité par LLM à chaque PR.',
+				en: 'Ephemeral Postgres 17, LLM security review on every PR.'
 			},
 			receipt: [
 				'exit 2 → blocking · exit 1 → tool failed',
@@ -332,46 +310,41 @@ export const owncycle = {
 };
 
 export const projects = {
-	kicker: { fr: 'PROJETS', en: 'WORK' },
-	num: '04',
-	title: { fr: 'Deux autres niveaux de preuve', en: 'Two more levels of proof' },
+	kicker: { fr: 'Projets', en: 'Projects' },
+	sub: { fr: 'Autres projets', en: 'Other projects' },
 	capacity: {
-		badge: { fr: 'Étude de cas · dépôt privé', en: 'Case study · private repo' },
+		badge: { fr: 'Dépôt privé', en: 'Private repo' },
 		name: { fr: 'Planificateur de capacité', en: 'Capacity planner' },
 		line: {
-			fr: 'React + FastAPI. Services purs, aucun SQL hors de la couche données ; le rapport de 444 lignes dit aussi ce qu’il ne faut pas construire.',
-			en: 'React + FastAPI. Pure services, no SQL outside the data layer; the 444-line report also says what not to build.'
+			fr: 'React + FastAPI. Le SQL reste dans la couche données, et le backend se teste sans base de données. Le rapport d’analyse dit aussi ce qu’il ne faut pas construire.',
+			en: 'React + FastAPI. SQL stays in the data layer, and the backend is tested without a database. The analysis report also says what not to build.'
 		},
 		minis: [
 			{ value: '360+', label: { fr: 'tests', en: 'tests' } },
-			{ value: '444', label: { fr: 'lignes de rapport', en: 'report lines' } },
 			{ value: '6', label: { fr: 'systèmes', en: 'systems' } }
 		] as Mini[],
-		gate: { fr: 'Compétence = barrière dure', en: 'Skill = hard gate' },
+		gate: {
+			fr: 'Chaque assignation exige la bonne compétence, sinon refus',
+			en: 'Every assignment requires the right skill, or it is rejected'
+		},
 		cta: { fr: 'Étude de cas sur demande', en: 'Case study on request' }
 	},
 	dwella: {
 		badge: { fr: 'Capstone · SOEN-491', en: 'Capstone · SOEN-491' },
 		name: 'Dwella',
 		line: {
-			fr: 'Livraison en production, équipe de 11, à Concordia.',
-			en: 'Production release, team of 11, at Concordia.'
+			fr: 'J’ai mené une équipe de 11 personnes à Concordia : planification, cadence hebdomadaire, communication avec les stakeholders et normes de PR. On a livré Dwella en production à la fin du projet.',
+			en: 'I led a team of 11 at Concordia: planning, weekly cadence, stakeholder communication and PR norms. We shipped Dwella to production at the end of the project.'
 		},
 		minis: [
 			{ value: '11', label: { fr: 'personnes', en: 'people' } },
-			{ value: '3', label: { fr: 'env. Docker', en: 'Docker envs' } },
 			{ value: 'E2E', label: { fr: 'Cypress', en: 'Cypress' } }
-		] as Mini[],
-		note: {
-			fr: 'Pipeline CI écrit par l’équipe — revues de PR et livraison prod',
-			en: 'CI pipeline written by the team — PR reviews and prod delivery'
-		}
+		] as Mini[]
 	}
 };
 
 export const infra = {
-	kicker: { fr: 'INFRA', en: 'INFRA' },
-	num: '05',
+	kicker: { fr: 'Infra', en: 'Infra' },
 	title: { fr: 'Des machines que d’autres utilisent', en: 'Machines other people rely on' },
 	deck: {
 		fr: 'Douze personnes s’y connectent. Aucun port d’administration public.',
@@ -384,7 +357,7 @@ export const infra = {
 		vps: { fr: 'VPS ARM64 · Ubuntu', en: 'VPS ARM64 · Ubuntu' },
 		vpsSub: { fr: '4 tenants Docker / cgroups', en: '4 Docker tenants / cgroups' },
 		home: { fr: 'MAISON · Fedora', en: 'HOME · Fedora' },
-		homeSub: { fr: 'sauvegardes + restauration testée', en: 'backups + tested restore' },
+		homeSub: { fr: 'backups + restauration testée', en: 'backups + tested restore' },
 		operator: { fr: 'OPÉRATEUR', en: 'OPERATOR' },
 		wake: { fr: 'API HTTPS', en: 'HTTPS API' },
 		wakeSub: { fr: 'Wake-on-LAN', en: 'Wake-on-LAN' },
@@ -404,14 +377,12 @@ export const infra = {
 		{ value: '−75 %', label: { fr: 'RAM au repos (8,7 → 2,12 Go)', en: 'idle RAM (8.7 → 2.12 GB)' } },
 		{ value: '0', label: { fr: 'port d’admin public', en: 'public admin port' } }
 	] as Mini[],
-	note: { fr: 'Pas de dépôt public : mes machines, pas une démo.', en: 'No public repo: my machines, not a demo.' }
+	note: { fr: 'Pas de repo public : c’est mon infra, pas une démo.', en: 'No public repo: my machines, not a demo.' }
 };
 
 export const stack = {
-	kicker: { fr: 'STACK', en: 'STACK' },
-	num: '06',
-	title: { fr: 'Stack vérifiée', en: 'Verified stack' },
-	line: { fr: 'Si ce n’est pas dans un dépôt, ce n’est pas ici.', en: 'If it is not in a repository, it is not here.' },
+	kicker: { fr: 'Stack', en: 'Stack' },
+	line: { fr: 'Tout ce qui est listé est dans un repo.', en: 'Everything listed lives in a repo.' },
 	groups: [
 		{
 			label: { fr: 'IA & Agents', en: 'AI & Agents' },
@@ -426,16 +397,16 @@ export const stack = {
 			]
 		},
 		{
-			label: { fr: 'Front-end', en: 'Front-end' },
-			items: ['React 19', 'Next.js 16', 'SvelteKit', 'TypeScript', 'Tailwind', 'Vite', 'Zod']
+			label: { fr: 'Frontend', en: 'Frontend' },
+			items: ['React 19', 'Next.js 16', 'SvelteKit', 'Svelte 5', 'TypeScript', 'Tailwind', 'Vite', 'Zod']
 		},
 		{
-			label: { fr: 'Back-end & Données', en: 'Back-end & Data' },
-			items: ['Node.js', 'Express', 'FastAPI', 'REST', 'Prisma', 'PostgreSQL', 'SQLite']
+			label: { fr: 'Backend & Données', en: 'Backend & Data' },
+			items: ['Node.js', 'Express', 'FastAPI', 'REST', 'Prisma', 'PostgreSQL']
 		},
 		{
 			label: { fr: 'Tests', en: 'Testing' },
-			items: ['Vitest', 'Jest', 'Cypress', 'Playwright', 'Pytest']
+			items: ['Vitest', 'Jest', 'Cypress', 'Playwright']
 		},
 		{
 			label: { fr: 'Infra & Ops', en: 'Infra & Ops' },
@@ -460,12 +431,11 @@ export const stack = {
 };
 
 export const contact = {
-	kicker: { fr: 'CONTACT', en: 'CONTACT' },
-	num: '07',
+	kicker: { fr: 'Contact', en: 'Contact' },
 	title: { fr: 'Prochaine étape', en: 'Next step' },
 	line: {
-		fr: 'Le test technique est là où je suis le plus à l’aise.',
-		en: 'The technical test is where I am most at ease.'
+		fr: 'Prêt pour un test technique quand vous voulez.',
+		en: 'Happy to do a technical test any time.'
 	},
 	cv: { fr: 'CV (PDF)', en: 'CV (PDF)' }
 };

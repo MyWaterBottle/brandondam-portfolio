@@ -22,45 +22,61 @@ npm run preview  # serve ./build locally
 2. **Deploy**, then attach the custom domain `brandondam.dev` (and `www`) to the Pages project.
    DNS stays in Cloudflare: add the `CNAME` the dashboard shows for the apex/`www`.
 3. **Verify** the deploy: `https://brandondam.dev` returns 200, `FR / EN` toggles, and
-   `/Thirdbridge-Developpeur-Fullstack-Brandon-Dam.pdf` downloads.
+   `/Brandon-Dam-CV-FR.pdf` + `/Brandon-Dam-CV-EN.pdf` download (the nav `CV (PDF)` button
+   follows the active language).
 
 Direct upload instead of Git: `npm run build`, then `npx wrangler pages deploy build --project-name brandondam-portfolio`.
 
-## Before the first deploy — the CV PDF
+## Before the first deploy — the CV PDFs
 
-`static/Thirdbridge-Developpeur-Fullstack-Brandon-Dam.pdf` is **not** in this repo yet. The
-top-bar and hero `CV (PDF)` buttons expect that exact filename at the site root. Render the CV
-in `cv-builder`, copy the PDF into `static/`, then rebuild:
+The CV buttons link to two neutral filenames at the site root, matched to the active language:
+
+- `static/Brandon-Dam-CV-FR.pdf` (French CV)
+- `static/Brandon-Dam-CV-EN.pdf` (English CV)
+
+Render the CVs in `cv-builder` (RenderCV), copy both PDFs into `static/`, then rebuild:
 
 ```
-python build.py targets/thirdbridge-senior-fullstack.md
-copy ..\cv-builder\out\<rendered>.pdf static\Thirdbridge-Developpeur-Fullstack-Brandon-Dam.pdf
+copy ..\cv-builder\out\<cv-fr>.pdf static\Brandon-Dam-CV-FR.pdf
+copy ..\cv-builder\out\<cv-en>.pdf static\Brandon-Dam-CV-EN.pdf
 npm run build
 ```
 
-Until that file exists the two CV buttons 404 while the rest of the page is fine.
+Until those files exist the CV buttons 404 while the rest of the page is fine — the
+prerender has a documented exception for exactly these two paths.
 
 ## Structure
 
 ```
 src/
-  app.html                 shell (lang=fr, theme colour, favicon)
-  app.css                  Tailwind v4 @theme tokens (paper / ink / rule / accent)
+  app.html                 shell (lang=fr, light default, theme colour, favicon)
+  app.css                  Tailwind v4 @theme tokens (paper / ink / teal accent)
   lib/
     content.ts             all FR + EN copy, typed; single source of truth
-    ui.svelte.ts           $state language store (fr | en), no i18n package
+    ui.svelte.ts           $state language + theme store (fr | en, light | dark), cv()
   routes/
     +layout.ts             prerender = true, trailingSlash = 'never'
     +layout.svelte         imports app.css
-    +page.svelte           the page: nav, hero, AI, projects, infra, stack, contact
+    +page.svelte           the page: nav, hero, projects, infra, AI workflow, stack, contact
+  lib/components/          Nav, Hero, CaseStudy (OwnCycle + other projects), Topology,
+                           Pipeline (AI workflow), StackWall, Contact, OwnCycleMockup, …
 static/
   _headers                 Cloudflare Pages security + cache headers
   robots.txt
   favicon.svg
 ```
 
-Sections, in scan order: **hero → 01 IA & Agents → 02 Projets → 03 Infra & sysadmin →
-04 Stack vérifiée → 05 Contact**.
+Sections, in scan order: **hero → Projets (OwnCycle + Planificateur de capacité + Dwella) →
+Infra → Workflow IA → Stack → Contact**. Software first; the AI workflow is a section, not
+the headline.
+
+## Design rules
+
+- **Warm light by default** (`#fbfaf7` paper, `#14171a` ink, `#0C6B62` teal accent matching
+  the CVs). Clean flat dark mode (`#0d0f12`, hairline borders, calm teal `#2ea89c`) behind
+  the toggle; the saved `bd-theme` choice wins.
+- **Inter everywhere**; JetBrains Mono only inside code receipts (`.ev-rule`, `.receipt-line`).
+- No glow fields, no cursor spotlights, no numbered mono kickers, no vanity stat walls.
 
 ## Content rules
 

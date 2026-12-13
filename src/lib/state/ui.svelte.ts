@@ -1,11 +1,11 @@
-import type { Lang, T } from '$lib/content';
+import { CV_PATHS, type Lang, type T } from '$lib/content';
 
 export type Theme = 'dark' | 'light';
 
 /** Read what the pre-paint FOUC guard already put on <html>. */
 function initialTheme(): Theme {
-	if (typeof document === 'undefined') return 'dark';
-	return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+	if (typeof document === 'undefined') return 'light';
+	return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
 /**
@@ -18,6 +18,11 @@ export const ui = $state<{ lang: Lang; theme: Theme }>({ lang: 'fr', theme: init
 /** Resolve a bilingual pair against the active language. */
 export function t(pair: T): string {
 	return pair[ui.lang];
+}
+
+/** CV download path matching the active language. */
+export function cv(): string {
+	return CV_PATHS[ui.lang];
 }
 
 export function setLang(lang: Lang): void {
@@ -34,6 +39,6 @@ export function toggleTheme(): void {
 	try {
 		localStorage.setItem('bd-theme', next);
 	} catch {
-		/* private mode — the FOUC guard falls back to the system preference */
+		/* private mode — the FOUC guard falls back to light */
 	}
 }

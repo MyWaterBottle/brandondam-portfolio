@@ -6,8 +6,7 @@
 <section class="band band--elev" aria-labelledby="stack-title">
 	<div class="wrap">
 		<div class="section-head">
-			<p class="kicker"><b>{stack.num}</b> / {t(stack.kicker)}</p>
-			<h2 class="h2" id="stack-title">{t(stack.title)}</h2>
+			<p class="kicker" id="stack-title">{t(stack.kicker)}</p>
 			<p class="deck">{t(stack.line)}</p>
 		</div>
 
