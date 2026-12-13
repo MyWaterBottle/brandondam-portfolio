@@ -124,7 +124,7 @@ const fr: Copy = {
 		kicker: '01 — Le différenciateur',
 		title: 'Comment je travaille avec l’IA',
 		intro:
-			"Pas de démo, pas de promesse : des garde-fous qui laissent une trace. Tout ce qui suit vit dans le dépôt d'OwnCycle — je l'ouvre en entretien, fichier par fichier.",
+			"Pas de démo, pas de promesse : des garde-fous qui laissent une trace. Tout ce qui suit vit dans le dépôt public d'OwnCycle — inspectable ligne par ligne sur GitHub, avant même l'entretien.",
 		cards: [
 			{
 				tag: 'AGENTS',
@@ -168,11 +168,11 @@ const fr: Copy = {
 		kicker: '02 — Travaux livrés',
 		title: 'Trois projets, trois niveaux de preuve',
 		intro:
-			'Un produit en production avec un dépôt que j’ouvre en entretien, une étude de cas outillée, et une livraison d’équipe.',
+			'Un produit en production avec un dépôt public inspectable, une étude de cas outillée, et une livraison d’équipe.',
 		items: [
 			{
 				id: 'owncycle',
-				badge: 'En production · dépôt sur demande',
+				badge: 'En production · code public',
 				name: 'OwnCycle',
 				subtitle: 'Suivi de cycle axé sur la vie privée, avec partage partenaire optionnel et révocable.',
 				summary:
@@ -196,7 +196,7 @@ const fr: Copy = {
 				],
 				links: [
 					{ label: 'owncycle.brandondam.dev', href: 'https://owncycle.brandondam.dev' },
-					{ label: 'Dépôt privé · accès en entretien', href: '#contact' }
+					{ label: 'Code public · github.com/MyWaterBottle/owncycle', href: 'https://github.com/MyWaterBottle/owncycle' }
 				]
 			},
 			{
@@ -393,7 +393,7 @@ const en: Copy = {
 		kicker: '01 — The differentiator',
 		title: 'How I work with AI',
 		intro:
-			'No demo, no promises: guardrails that leave a trail. Everything below lives in OwnCycle’s repository — I open it in the interview, file by file.',
+			'No demo, no promises: guardrails that leave a trail. Everything below lives in OwnCycle’s public repository — inspectable line by line on GitHub, before the interview.',
 		cards: [
 			{
 				tag: 'AGENTS',
@@ -436,11 +436,11 @@ const en: Copy = {
 	projects: {
 		kicker: '02 — Shipped work',
 		title: 'Three projects, three levels of proof',
-		intro: 'A production product whose repository I open in the interview, an instrumented case study, and a team delivery.',
+		intro: 'A production product whose repository is public and inspectable, an instrumented case study, and a team delivery.',
 		items: [
 			{
 				id: 'owncycle',
-				badge: 'In production · repo on request',
+				badge: 'Live · public code',
 				name: 'OwnCycle',
 				subtitle: 'A privacy-first cycle tracker, with optional and revocable partner sharing.',
 				summary:
@@ -464,7 +464,7 @@ const en: Copy = {
 				],
 				links: [
 					{ label: 'owncycle.brandondam.dev', href: 'https://owncycle.brandondam.dev' },
-					{ label: 'Private repo · access on request', href: '#contact' }
+					{ label: 'Public code · github.com/MyWaterBottle/owncycle', href: 'https://github.com/MyWaterBottle/owncycle' }
 				]
 			},
 			{
