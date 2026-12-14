@@ -1468,6 +1468,51 @@
 		margin: 0;
 	}
 
+	.tab-proofs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+	}
+
+	.limits {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		width: 100%;
+		padding: 11px 13px;
+		border-radius: 10px;
+		border: 1px dashed var(--line-hi);
+		background: var(--bg-elev);
+	}
+
+	.limits-title {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-3);
+		margin: 0;
+	}
+
+	.limits-body {
+		font-size: 0.8125rem;
+		line-height: 1.55;
+		color: var(--text-2);
+		margin: 0;
+	}
+
+	.limits-link {
+		color: var(--signal);
+		text-decoration: none;
+		border-bottom: 1px solid color-mix(in oklab, var(--signal) 30%, transparent);
+		padding-bottom: 1px;
+		white-space: nowrap;
+	}
+
+	.limits-link:hover {
+		border-bottom-color: var(--signal);
+	}
+
 	/* Other projects ---------------------------------------------------- */
 
 	.projects-sub {
@@ -1553,137 +1598,86 @@
 	}
 
 	/* ------------------------------------------------------------------ *
-	 * 11. Infra                                                          *
+	 * 11. Experience + Homelab                                           *
 	 * ------------------------------------------------------------------ */
 
-	.topo-wrap {
-		position: relative;
-		padding: 10px 4px;
-		border-radius: var(--radius-card);
-		border: 1px solid var(--line);
-		background: var(--bg-elev);
-		overflow: hidden;
-	}
-
-	.topo {
-		display: block;
-		width: 100%;
-		height: auto;
-		font-family: var(--font-sans);
-	}
-
-	.topo text {
-		fill: var(--text-2);
-		font-size: 12px;
-		font-weight: 500;
-		letter-spacing: 0.02em;
-	}
-
-	.topo .sub {
-		fill: var(--text-3);
-		font-size: 10.5px;
-		letter-spacing: 0.01em;
-	}
-
-	.topo .tnode > rect {
-		fill: var(--panel);
-		stroke: var(--line);
-		stroke-width: 1;
-	}
-
-	.topo .tenant rect {
-		fill: var(--bg);
-		stroke: var(--line);
-		stroke-width: 1;
-	}
-
-	.topo .edge {
-		stroke: color-mix(in oklab, var(--text-3) 72%, transparent);
-		stroke-width: 1.5;
-		fill: none;
-		transition: stroke 160ms var(--ease-out);
-	}
-
-	.topo .edge--admin {
-		stroke-dasharray: 4 4;
-	}
-
-	.topo .arrow {
-		fill: color-mix(in oklab, var(--text-3) 72%, transparent);
-		transition: fill 160ms var(--ease-out);
-	}
-
-	.topo .tnode {
-		transition: opacity 160ms var(--ease-out);
-	}
-
-	.topo:has(.tnode[data-id='net']:hover) .edge[data-via~='net'],
-	.topo:has(.tnode[data-id='fw']:hover) .edge[data-via~='fw'],
-	.topo:has(.tnode[data-id='vps']:hover) .edge[data-via~='vps'],
-	.topo:has(.tnode[data-id='home']:hover) .edge[data-via~='home'],
-	.topo:has(.tnode[data-id='wake']:hover) .edge[data-via~='wake'],
-	.topo:has(.tnode[data-id='admin']:hover) .edge[data-via~='admin'] {
-		stroke: var(--signal);
-	}
-
-	.topo:has(.tnode[data-id='net']:hover) .edge[data-via~='net'] + .arrow,
-	.topo:has(.tnode[data-id='vps']:hover) .arrow[data-via~='vps'],
-	.topo:has(.tnode[data-id='home']:hover) .arrow[data-via~='home'] {
-		fill: var(--signal);
-	}
-
-	.topo-desktop {
-		display: none;
-	}
-
-	.topo-mobile {
-		display: block;
-	}
-
-	@media (min-width: 900px) {
-		.topo-desktop {
-			display: block;
-		}
-
-		.topo-mobile {
-			display: none;
-		}
-	}
-
-	.flow-mobile {
+	.exp {
 		display: flex;
 		flex-direction: column;
-		gap: 0;
-		padding: 6px;
 	}
 
-	.flow-step {
+	.exp-entry {
+		padding: 18px 20px;
+	}
+
+	.exp-entry + .exp-entry {
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 768px) {
+		.exp-entry {
+			padding: 22px 28px;
+		}
+	}
+
+	.exp-head {
 		display: flex;
-		gap: 12px;
-		padding: 10px 6px;
+		flex-direction: column;
+		gap: 2px;
+		margin-bottom: 8px;
 	}
 
-	.flow-step:not(:last-child) {
-		border-bottom: 1px dashed var(--line-hi);
-	}
-
-	.flow-idx {
-		flex: none;
-		width: 22px;
-		font-size: 0.75rem;
+	.exp-org {
+		font-family: var(--font-display);
+		font-size: 1.0625rem;
 		font-weight: 600;
-		color: var(--signal);
-	}
-
-	.flow-title {
-		font-size: 0.8125rem;
-		font-weight: 600;
+		letter-spacing: -0.01em;
 		color: var(--text);
+		margin: 0;
 	}
 
-	.flow-sub {
+	.exp-meta {
+		font-size: 0.8125rem;
+		color: var(--text-3);
+		margin: 0;
+	}
+
+	.exp-summary {
+		font-size: 0.9375rem;
+		line-height: 1.6;
+		color: var(--text-2);
+		margin: 0;
+	}
+
+	.homelab {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.svc-row {
+		display: grid;
+		gap: 8px;
+		padding: 14px 16px;
+	}
+
+	.svc-row + .svc-row {
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 720px) {
+		.svc-row {
+			grid-template-columns: 132px 1fr;
+			align-items: baseline;
+			gap: 18px;
+			padding: 16px 20px;
+		}
+	}
+
+	.svc-label {
 		font-size: 0.6875rem;
-		line-height: 1.4;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
 		color: var(--text-3);
 	}
 

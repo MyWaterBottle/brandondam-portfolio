@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { projects, owncycle, OWNCYCLE_URL, OWNCYCLE_REPO } from '$lib/content';
+	import { projects, owncycle, OWNCYCLE_URL, OWNCYCLE_REPO, OWNCYCLE_PROOF } from '$lib/content';
 	import { t } from '$lib/state/ui.svelte';
 	import OwnCycleMockup from './OwnCycleMockup.svelte';
 
@@ -82,7 +82,8 @@
 				</span>
 
 				<h2 class="h2" id="oc-title">{owncycle.name}</h2>
-				<p class="deck">{t(owncycle.thesis)}</p>
+				<p class="deck">{t(owncycle.problem)}</p>
+				<p class="deck">{t(owncycle.decision)}</p>
 
 				<div class="stackitems">
 					{#each owncycle.stack as item (item)}
@@ -127,8 +128,37 @@
 								{/each}
 							</div>
 							<p class="note">{t(tab.note)}</p>
+							<div class="tab-proofs">
+								{#each tab.proofs as proof (proof.url)}
+									<a
+										class="ev-proof"
+										href={proof.url}
+										target="_blank"
+										rel="noreferrer noopener"
+									>
+										{proof.label}
+										<span aria-hidden="true">↗</span>
+									</a>
+								{/each}
+							</div>
 						</div>
 					{/each}
+				</div>
+
+				<div class="limits">
+					<p class="limits-title">{t(owncycle.limits.title)}</p>
+					<p class="limits-body">
+						{t(owncycle.limits.body)}
+						<a
+							class="limits-link"
+							href={OWNCYCLE_PROOF.securityDoc}
+							target="_blank"
+							rel="noreferrer noopener"
+						>
+							{t(owncycle.limits.doc)}
+							<span aria-hidden="true">↗</span>
+						</a>
+					</p>
 				</div>
 
 				<div class="cs-links">

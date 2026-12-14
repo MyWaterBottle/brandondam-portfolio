@@ -20,6 +20,12 @@ export interface PipelineNode {
 	rule: T;
 	blocks: T;
 	proof: T;
+	proofUrl: string;
+}
+
+export interface CaseProof {
+	label: string;
+	url: string;
 }
 
 export interface CaseTab {
@@ -28,6 +34,7 @@ export interface CaseTab {
 	claim: T;
 	receipt: string[];
 	note: T;
+	proofs: CaseProof[];
 }
 
 export interface Mini {
@@ -37,12 +44,24 @@ export interface Mini {
 
 export interface StackGroup {
 	label: T;
-	items: string[];
+	items: T[];
 }
 
 export interface FlowChip {
 	key: 'none' | 'had' | 'light' | 'medium' | 'heavy';
 	label: T;
+}
+
+export interface ExpEntry {
+	org: string;
+	role: T;
+	dates: T;
+	summary: T;
+}
+
+export interface ServiceRow {
+	label: T;
+	items: T[];
 }
 
 export const CV_PATHS: Record<Lang, string> = {
@@ -51,28 +70,45 @@ export const CV_PATHS: Record<Lang, string> = {
 };
 
 export const GITHUB_URL = 'https://github.com/MyWaterBottle';
-export const EMAIL = 'brandon.dam@hotmail.com';
+export const EMAIL = 'brandon@brandondam.dev';
 export const OWNCYCLE_URL = 'https://owncycle.brandondam.dev';
 export const OWNCYCLE_REPO = 'https://github.com/MyWaterBottle/owncycle';
 export const SITE_REPO = 'https://github.com/MyWaterBottle/brandondam-portfolio';
+
+/** Verified public proof files on MyWaterBottle/owncycle (all HTTP 200, worker E3). */
+export const OWNCYCLE_PROOF = {
+	agents: 'https://github.com/MyWaterBottle/owncycle/blob/main/AGENTS.md',
+	ci: 'https://github.com/MyWaterBottle/owncycle/blob/main/.github/workflows/ci.yml',
+	securityReview:
+		'https://github.com/MyWaterBottle/owncycle/blob/main/.github/workflows/security-review.yml',
+	securityDoc: 'https://github.com/MyWaterBottle/owncycle/blob/main/docs/security.md',
+	aiLog: 'https://github.com/MyWaterBottle/owncycle/blob/main/docs/ai-log.md',
+	adr0011:
+		'https://github.com/MyWaterBottle/owncycle/blob/main/docs/decisions/0011-envelope-encryption-for-private-notes.md',
+	adr0015:
+		'https://github.com/MyWaterBottle/owncycle/blob/main/docs/decisions/0015-partner-invites-and-multi-viewer.md',
+	adr0016:
+		'https://github.com/MyWaterBottle/owncycle/blob/main/docs/decisions/0016-per-viewer-sharing-and-audit-hash-chain.md'
+};
 
 export const meta: Record<Lang, { title: string; description: string }> = {
 	fr: {
 		title: 'Brandon Dam · Développeur full stack · Montréal',
 		description:
-			'Développeur full stack à Montréal. J’ai livré OwnCycle en production : frontend React, backend Node et PostgreSQL, bien testé et déployé pour de vrai.'
+			'Développeur full stack à Montréal. Je pars de problèmes concrets — données sensibles, processus hérités, infra à maintenir — et je livre des logiciels testés et sécurisés en production.'
 	},
 	en: {
 		title: 'Brandon Dam · Full stack developer · Montréal',
 		description:
-			'Full stack developer in Montréal. I shipped OwnCycle to production: React frontend, Node and PostgreSQL backend, tested and actually deployed.'
+			'Full stack developer in Montréal. I start from concrete problems — sensitive data, legacy processes, infrastructure to keep running — and I ship tested, secure software in production.'
 	}
 };
 
 export const nav: { links: NavLink[]; cv: T; langLabel: string } = {
 	links: [
 		{ label: { fr: 'Projets', en: 'Projects' }, href: '#projets' },
-		{ label: { fr: 'Infra', en: 'Infra' }, href: '#infra' },
+		{ label: { fr: 'Expérience', en: 'Experience' }, href: '#experience' },
+		{ label: { fr: 'Homelab', en: 'Homelab' }, href: '#infra' },
 		{ label: { fr: 'Workflow IA', en: 'AI workflow' }, href: '#workflow' },
 		{ label: { fr: 'Contact', en: 'Contact' }, href: '#contact' }
 	],
@@ -84,12 +120,12 @@ export const hero = {
 	eyebrow: { fr: 'Montréal · FR / EN', en: 'Montréal · FR / EN' },
 	name: 'Brandon Dam',
 	role: {
-		fr: 'Développeur full stack · TypeScript, React, Node, PostgreSQL',
-		en: 'Full stack developer · TypeScript, React, Node, PostgreSQL'
+		fr: 'Développeur full stack',
+		en: 'Full stack developer'
 	},
 	lead: {
-		fr: 'Je construis des apps full stack en TypeScript, React, Node et PostgreSQL : bien testées, sécurisées, et déployées pour de vrai.',
-		en: 'I build full stack apps in TypeScript, React, Node and PostgreSQL: tested, secure, and running in production.'
+		fr: 'Je pars de problèmes concrets — données sensibles, processus hérités, infra à maintenir — et je livre des logiciels testés et sécurisés en production.',
+		en: 'I start from concrete problems — sensitive data, legacy processes, infrastructure to keep running — and I ship tested, secure software in production.'
 	},
 	ctas: {
 		primary: { fr: 'Voir OwnCycle', en: 'See OwnCycle' },
@@ -114,7 +150,7 @@ export const mock = {
 	privateBadge: { fr: 'Privé', en: 'Private' },
 	sharedBadge: { fr: 'Partagé', en: 'Shared' },
 	noteTitle: { fr: 'Note du jour', en: 'Today’s note' },
-	noteBody: { fr: 'Chiffrée, illisible sans la clé', en: 'Encrypted, unreadable without the key' },
+	noteBody: { fr: 'Chiffrée au repos · jamais partagée', en: 'Encrypted at rest · never shared' },
 	nav: [
 		{ fr: 'Accueil', en: 'Home' },
 		{ fr: 'Historique', en: 'History' },
@@ -137,8 +173,8 @@ export const pipeline = {
 		en: 'Every step follows a written rule. Click a step to see it.'
 	},
 	note: {
-		fr: 'Chaque défaut trouvé par la revue IA devient une règle écrite dans ai-log.md. Le modèle est choisi sur un benchmark de 9 tâches, à un coût d’inférence 4–6× moindre.',
-		en: 'Every defect found by the AI review becomes a written rule in ai-log.md. The model is picked on a 9-task benchmark, at 4–6× lower inference cost.'
+		fr: 'Chaque défaut trouvé par la revue IA devient une règle écrite dans docs/ai-log.md.',
+		en: 'Every defect found by the AI review becomes a written rule in docs/ai-log.md.'
 	},
 	labels: {
 		rule: { fr: 'Règle', en: 'Rule' },
@@ -158,7 +194,8 @@ export const pipeline = {
 				fr: 'Il ne peut pas écrire : il lit et analyse, c’est tout.',
 				en: 'It cannot write anything: it only reads and diagnoses.'
 			},
-			proof: { fr: 'AGENTS.md', en: 'AGENTS.md' }
+			proof: { fr: 'AGENTS.md', en: 'AGENTS.md' },
+			proofUrl: OWNCYCLE_PROOF.agents
 		},
 		{
 			id: 'build',
@@ -172,7 +209,8 @@ export const pipeline = {
 				fr: 'Un lot de changements que personne n’a lu.',
 				en: 'A batch of changes nobody has read.'
 			},
-			proof: { fr: 'revue de diff avant chaque merge', en: 'diff review before every merge' }
+			proof: { fr: 'revue de diff avant chaque merge', en: 'diff review before every merge' },
+			proofUrl: OWNCYCLE_REPO
 		},
 		{
 			id: 'tests',
@@ -186,7 +224,8 @@ export const pipeline = {
 				fr: 'Un test qui devient vert parce qu’on a touché au code de production.',
 				en: 'A test turned green by touching production code.'
 			},
-			proof: { fr: 'tests/**', en: 'tests/**' }
+			proof: { fr: 'tests/**', en: 'tests/**' },
+			proofUrl: OWNCYCLE_PROOF.ci
 		},
 		{
 			id: 'security',
@@ -200,7 +239,8 @@ export const pipeline = {
 				fr: 'Un reviewer avec un shell sur une PR pas fiable.',
 				en: 'A reviewer with shell access on an untrusted PR.'
 			},
-			proof: { fr: 'revue de sécurité par LLM en CI', en: 'LLM security review in CI' }
+			proof: { fr: 'revue de sécurité par LLM en CI', en: 'LLM security review in CI' },
+			proofUrl: OWNCYCLE_PROOF.securityReview
 		},
 		{
 			id: 'cross',
@@ -214,7 +254,8 @@ export const pipeline = {
 				fr: 'Un audit fait par le modèle qui a écrit le code, seul.',
 				en: 'An audit done only by the model that wrote the code.'
 			},
-			proof: { fr: 'revue de diff par un second modèle', en: 'diff review by a second model' }
+			proof: { fr: 'revue de diff par un second modèle', en: 'diff review by a second model' },
+			proofUrl: OWNCYCLE_REPO
 		},
 		{
 			id: 'ci',
@@ -228,7 +269,8 @@ export const pipeline = {
 				fr: 'Un échec d’outil qui passe pour un succès.',
 				en: 'A tool failure dressed up as a pass.'
 			},
-			proof: { fr: 'docs/ai-log.md', en: 'docs/ai-log.md' }
+			proof: { fr: 'docs/ai-log.md', en: 'docs/ai-log.md' },
+			proofUrl: OWNCYCLE_PROOF.aiLog
 		}
 	] as PipelineNode[]
 };
@@ -236,12 +278,16 @@ export const pipeline = {
 export const owncycle = {
 	badge: { fr: 'En production · code public', en: 'Live · public code' },
 	name: 'OwnCycle',
-	thesis: {
-		fr: 'Suivi de cycle privé, partage partenaire révocable, du schéma de données jusqu’au deploy.',
-		en: 'Private cycle tracking, revocable partner sharing, from the data schema all the way to deploy.'
+	problem: {
+		fr: 'Suivre son cycle, c’est des données de santé intimes : elles doivent rester privées, et le partage partenaire doit être révocable.',
+		en: 'Cycle tracking is intimate health data: it has to stay private, and partner sharing has to be revocable.'
+	},
+	decision: {
+		fr: 'Les permissions sont appliquées côté serveur, pas seulement dans l’interface : une requête non autorisée reçoit un refus 404, aucune donnée retournée.',
+		en: 'Permissions are enforced server-side, not just in the UI: an unauthorized request gets a 404, no data returned.'
 	},
 	stack: ['Next.js 16', 'React 19', 'TypeScript', 'Prisma', 'PostgreSQL', 'Vitest'],
-	strip: [{ value: '1 413', label: { fr: 'tests verts', en: 'green tests' } }] as Stat[],
+	strip: [{ value: '1 413', label: { fr: 'tests Vitest', en: 'Vitest tests' } }] as Stat[],
 	tabs: [
 		{
 			id: 'crypto',
@@ -254,7 +300,11 @@ export const owncycle = {
 			note: {
 				fr: 'rotateKek() change la clé maître sans réécrire les données.',
 				en: 'rotateKek() changes the master key without rewriting the data.'
-			}
+			},
+			proofs: [
+				{ label: 'ADR 0011', url: OWNCYCLE_PROOF.adr0011 },
+				{ label: 'docs/security.md', url: OWNCYCLE_PROOF.securityDoc }
+			]
 		},
 		{
 			id: 'invariants',
@@ -270,7 +320,8 @@ export const owncycle = {
 			note: {
 				fr: 'La règle est dans Postgres : aucun chemin dans le code ne peut la contourner.',
 				en: 'The rule lives in Postgres: no code path can route around it.'
-			}
+			},
+			proofs: [{ label: 'ci.yml', url: OWNCYCLE_PROOF.ci }]
 		},
 		{
 			id: 'locks',
@@ -283,26 +334,60 @@ export const owncycle = {
 			note: {
 				fr: 'L’acceptation est atomique : impossible d’accepter deux fois.',
 				en: 'Acceptance is atomic: you cannot accept twice.'
-			}
+			},
+			proofs: [{ label: 'ADR 0015', url: OWNCYCLE_PROOF.adr0015 }]
 		},
 		{
-			id: 'ci',
-			label: 'CI',
+			id: 'sharing',
+			label: 'Partage',
 			claim: {
-				fr: 'Postgres 17 éphémère, revue de sécurité par LLM à chaque PR.',
-				en: 'Ephemeral Postgres 17, LLM security review on every PR.'
+				fr: 'Chaque permission est revérifiée côté serveur : requête non autorisée → refus 404, aucune donnée retournée.',
+				en: 'Every permission is re-checked server-side: an unauthorized request gets a 404, no data returned.'
 			},
 			receipt: [
-				'exit 2 → blocking · exit 1 → tool failed',
-				'P2022 + regex 387 ms captés en prod, pas en local',
-				'permissions partenaire → refus 404, zéro fuite'
+				'partage par visionneuse · révocable',
+				'non autorisé → refus 404 · aucune donnée retournée',
+				'audit : chaîne de hachage SHA-256'
+			],
+			note: {
+				fr: 'La vérification vit dans le backend : l’interface n’est jamais la garantie.',
+				en: 'The check lives in the backend: the UI is never the guarantee.'
+			},
+			proofs: [
+				{ label: 'ADR 0016', url: OWNCYCLE_PROOF.adr0016 },
+				{ label: 'docs/security.md', url: OWNCYCLE_PROOF.securityDoc }
+			]
+		},
+		{
+			id: 'tests',
+			label: 'Tests',
+			claim: {
+				fr: '1 413 tests Vitest protègent ce qui compte : l’isolation du partage, la concurrence, le chiffrement.',
+				en: '1,413 Vitest tests protect what matters: sharing isolation, concurrency, encryption.'
+			},
+			receipt: [
+				'Postgres 17 éphémère en intégration',
+				'exit 2 = bloquant · exit 1 = outil en échec',
+				'P2022 + regex 387 ms captés en prod, pas en local'
 			],
 			note: {
 				fr: 'Le P2022 et la regex quadratique ont été trouvés en production, pas en local.',
 				en: 'The P2022 and the quadratic regex were found in production, not locally.'
-			}
+			},
+			proofs: [
+				{ label: 'ci.yml', url: OWNCYCLE_PROOF.ci },
+				{ label: 'docs/ai-log.md', url: OWNCYCLE_PROOF.aiLog }
+			]
 		}
 	] as CaseTab[],
+	limits: {
+		title: { fr: 'Limites connues', en: 'Known limits' },
+		body: {
+			fr: 'Clés gérées côté serveur (pas de chiffrement de bout en bout) ; chaîne d’audit sans ancrage externe.',
+			en: 'Server-managed keys (no end-to-end encryption); audit chain without external anchoring.'
+		},
+		doc: { fr: 'Documenté dans docs/security.md', en: 'Documented in docs/security.md' }
+	},
 	links: {
 		live: { fr: 'owncycle.brandondam.dev', en: 'owncycle.brandondam.dev' },
 		code: { fr: 'Code public', en: 'Public code' }
@@ -316,8 +401,8 @@ export const projects = {
 		badge: { fr: 'Dépôt privé', en: 'Private repo' },
 		name: { fr: 'Planificateur de capacité', en: 'Capacity planner' },
 		line: {
-			fr: 'React + FastAPI. Le SQL reste dans la couche données, et le backend se teste sans base de données. Le rapport d’analyse dit aussi ce qu’il ne faut pas construire.',
-			en: 'React + FastAPI. SQL stays in the data layer, and the backend is tested without a database. The analysis report also says what not to build.'
+			fr: 'Problème : la capacité d’une équipe planifiée à la main. Décision : un planificateur React + FastAPI — le SQL reste dans la couche données, le backend se teste sans base de données, et l’analyse dit aussi ce qu’il ne faut pas construire.',
+			en: 'Problem: team capacity planned by hand. Decision: a React + FastAPI planner — SQL stays in the data layer, the backend is tested without a database, and the analysis also says what not to build.'
 		},
 		minis: [
 			{ value: '360+', label: { fr: 'tests', en: 'tests' } },
@@ -343,87 +428,146 @@ export const projects = {
 	}
 };
 
-export const infra = {
-	kicker: { fr: 'Infra', en: 'Infra' },
-	title: { fr: 'Des machines que d’autres utilisent', en: 'Machines other people rely on' },
-	deck: {
-		fr: 'Douze personnes s’y connectent. Aucun port d’administration public.',
-		en: 'Twelve people connect to them. No public admin port.'
-	},
-	diagram: {
-		internet: { fr: 'INTERNET', en: 'INTERNET' },
-		firewall: { fr: 'FIREWALL', en: 'FIREWALL' },
-		firewallSub: { fr: 'ports jeu seul.', en: 'game ports only' },
-		vps: { fr: 'VPS ARM64 · Ubuntu', en: 'VPS ARM64 · Ubuntu' },
-		vpsSub: { fr: '4 tenants Docker / cgroups', en: '4 Docker tenants / cgroups' },
-		home: { fr: 'MAISON · Fedora', en: 'HOME · Fedora' },
-		homeSub: { fr: 'backups + restauration testée', en: 'backups + tested restore' },
-		operator: { fr: 'OPÉRATEUR', en: 'OPERATOR' },
-		wake: { fr: 'API HTTPS', en: 'HTTPS API' },
-		wakeSub: { fr: 'Wake-on-LAN', en: 'Wake-on-LAN' },
-		admin: { fr: 'Admin · Tailscale Serve + TLS timer', en: 'Admin · Tailscale Serve + TLS timer' },
-		title: {
-			fr: 'Topologie : Internet, pare-feu, VPS multi-tenant, serveur maison',
-			en: 'Topology: internet, firewall, multi-tenant VPS, home server'
+export const experience = {
+	kicker: { fr: 'Expérience', en: 'Experience' },
+	title: { fr: 'Comprendre avant de construire', en: 'Understand before building' },
+	entries: [
+		{
+			org: 'ADP Canada',
+			role: { fr: 'Spécialiste en implantation', en: 'Implementation Specialist' },
+			dates: { fr: 'Mars 2025 – présent', en: 'Mar 2025 – Present' },
+			summary: {
+				fr: 'Cartographié de bout en bout un processus opérationnel qui accumulait des années de correctifs — schéma approuvé, aujourd’hui base de la refonte. Analyse d’options sur 6 systèmes, pilote UAT Next Gen (4 clients intégrés, retours à l’équipe produit), support client bilingue FR/EN.',
+				en: 'Mapped end to end an operational process that had accumulated years of patches — diagram approved, now the basis of its redesign. Options analysis across 6 systems, Next Gen UAT pilot (4 clients onboarded, feedback to the product team), bilingual FR/EN client support.'
+			}
 		},
-		desc: {
-			fr: 'Le trafic public n’atteint que les ports de jeu. L’administration passe par un tunnel chiffré et des certificats renouvelés par timer. Le serveur maison est réveillé par une requête HTTPS.',
-			en: 'Public traffic reaches game ports only. Administration runs over an encrypted tunnel with timer-renewed certificates. The home server is woken by an HTTPS request.'
+		{
+			org: 'Université Concordia',
+			role: { fr: 'B. Ing. génie logiciel', en: 'B.Eng. Software Engineering' },
+			dates: { fr: '2020 – 2025', en: '2020 – 2025' },
+			summary: {
+				fr: 'Projet de fin d’études Dwella : mené une équipe de 11 développeurs jusqu’en production.',
+				en: 'Dwella capstone project: led an 11-developer team to production.'
+			}
 		}
+	] as ExpEntry[]
+};
+
+export const infra = {
+	kicker: { fr: 'Auto-hébergement', en: 'Self-hosting' },
+	title: { fr: 'Un homelab avec de vrais utilisateurs', en: 'A homelab with real users' },
+	deck: {
+		fr: 'Des stacks Docker reproductibles sur un VPS Linux ARM64 et une machine Fedora à la maison : redéploiements et restaurations testés, RAM au repos réduite de 75 % (8,7 → 2,12 Go mesurés), et aucun port d’administration public — l’admin passe par un tunnel chiffré.',
+		en: 'Reproducible Docker stacks on an ARM64 Linux VPS and a Fedora machine at home: tested redeploys and restores, idle RAM cut by 75% (8.7 → 2.12 GB measured), and zero public admin ports — management runs through an encrypted tunnel.'
 	},
+	services: [
+		{
+			label: { fr: 'En service', en: 'Running' },
+			items: [
+				{ fr: 'Docker Compose', en: 'Docker Compose' },
+				{ fr: 'Pelican + Wings', en: 'Pelican + Wings' },
+				{ fr: '4 serveurs Minecraft · 12 joueurs', en: '4 Minecraft servers · 12 players' },
+				{ fr: 'Tailscale (tunnel admin)', en: 'Tailscale (admin tunnel)' },
+				{ fr: 'timers systemd + backups', en: 'systemd timers + backups' },
+				{ fr: 'Cockpit (Fedora)', en: 'Cockpit (Fedora)' }
+			]
+		},
+		{
+			label: { fr: 'Déployés & expérimentés', en: 'Deployed & tested' },
+			items: [
+				{ fr: 'Dokploy', en: 'Dokploy' },
+				{ fr: 'Traefik', en: 'Traefik' },
+				{ fr: 'Immich', en: 'Immich' },
+				{ fr: 'PostgreSQL', en: 'PostgreSQL' },
+				{ fr: 'Redis', en: 'Redis' }
+			]
+		}
+	] as ServiceRow[],
 	metrics: [
 		{ value: '4', label: { fr: 'serveurs', en: 'servers' } },
 		{ value: '12', label: { fr: 'utilisateurs', en: 'users' } },
-		{ value: '−75 %', label: { fr: 'RAM au repos (8,7 → 2,12 Go)', en: 'idle RAM (8.7 → 2.12 GB)' } },
+		{ value: '−75 %', label: { fr: 'RAM au repos, mesurée', en: 'idle RAM, measured' } },
 		{ value: '0', label: { fr: 'port d’admin public', en: 'public admin port' } }
 	] as Mini[],
-	note: { fr: 'Pas de repo public : c’est mon infra, pas une démo.', en: 'No public repo: my machines, not a demo.' }
+	note: {
+		fr: 'Pas de repo public : c’est mon infra personnelle.',
+		en: 'No public repo: this is my own infrastructure.'
+	}
 };
 
 export const stack = {
 	kicker: { fr: 'Stack', en: 'Stack' },
-	line: { fr: 'Tout ce qui est listé est dans un repo.', en: 'Everything listed lives in a repo.' },
 	groups: [
 		{
 			label: { fr: 'IA & Agents', en: 'AI & Agents' },
 			items: [
-				'OpenCode',
-				'Google Antigravity',
-				'MCP navigateur',
-				'sous-agents allow/deny',
-				'revue croisée',
-				'revue LLM en CI',
-				'ADRs'
+				{
+					fr: 'Développement assisté par IA (flux quotidien)',
+					en: 'AI-assisted development (daily workflow)'
+				},
+				{ fr: 'Agents avec garde-fous allow/deny', en: 'Agents with allow/deny guardrails' },
+				{ fr: 'Revue croisée de modèles', en: 'Cross-model review' },
+				{ fr: 'Revue de sécurité par LLM en CI', en: 'LLM security review in CI' },
+				{ fr: 'ADR', en: 'ADRs' }
 			]
 		},
 		{
 			label: { fr: 'Frontend', en: 'Frontend' },
-			items: ['React 19', 'Next.js 16', 'SvelteKit', 'Svelte 5', 'TypeScript', 'Tailwind', 'Vite', 'Zod']
+			items: [
+				{ fr: 'React 19', en: 'React 19' },
+				{ fr: 'Next.js 16', en: 'Next.js 16' },
+				{
+					fr: 'Svelte 5 / SvelteKit 2 (portfolio statique)',
+					en: 'Svelte 5 / SvelteKit 2 (static portfolio)'
+				},
+				{ fr: 'TypeScript', en: 'TypeScript' },
+				{ fr: 'Tailwind CSS 4', en: 'Tailwind CSS 4' },
+				{ fr: 'Vite', en: 'Vite' }
+			]
 		},
 		{
 			label: { fr: 'Backend & Données', en: 'Backend & Data' },
-			items: ['Node.js', 'Express', 'FastAPI', 'REST', 'Prisma', 'PostgreSQL']
-		},
-		{
-			label: { fr: 'Tests', en: 'Testing' },
-			items: ['Vitest', 'Jest', 'Cypress', 'Playwright']
-		},
-		{
-			label: { fr: 'Infra & Ops', en: 'Infra & Ops' },
 			items: [
-				'Linux',
-				'Docker',
-				'systemd',
-				'iptables',
-				'Tailscale',
-				'GitHub Actions',
-				'Vercel',
-				'Cloudflare'
+				{ fr: 'Node.js', en: 'Node.js' },
+				{ fr: 'Python', en: 'Python' },
+				{ fr: 'FastAPI', en: 'FastAPI' },
+				{ fr: 'REST', en: 'REST' },
+				{ fr: 'PostgreSQL', en: 'PostgreSQL' },
+				{ fr: 'Prisma', en: 'Prisma' },
+				{ fr: 'SQL', en: 'SQL' },
+				{ fr: 'NoSQL', en: 'NoSQL' }
+			]
+		},
+		{
+			label: { fr: 'Tests & Qualité', en: 'Testing & Quality' },
+			items: [
+				{ fr: 'Vitest', en: 'Vitest' },
+				{ fr: 'Jest', en: 'Jest' },
+				{ fr: 'Cypress', en: 'Cypress' },
+				{ fr: 'Playwright', en: 'Playwright' },
+				{ fr: 'GitHub Actions (CI)', en: 'GitHub Actions (CI)' },
+				{ fr: 'revue de code', en: 'code review' }
+			]
+		},
+		{
+			label: { fr: 'Système & DevOps', en: 'System & DevOps' },
+			items: [
+				{ fr: 'Linux (Ubuntu, Fedora)', en: 'Linux (Ubuntu, Fedora)' },
+				{ fr: 'Docker', en: 'Docker' },
+				{ fr: 'Docker Compose', en: 'Docker Compose' },
+				{ fr: 'systemd', en: 'systemd' },
+				{ fr: 'Tailscale', en: 'Tailscale' },
+				{ fr: 'Cloudflare Pages', en: 'Cloudflare Pages' },
+				{ fr: 'Vercel', en: 'Vercel' },
+				{ fr: 'Git', en: 'Git' }
 			]
 		},
 		{
 			label: { fr: 'Langues', en: 'Languages' },
-			items: ['Français natif', 'English professional']
+			items: [
+				{ fr: 'Français (natif)', en: 'French (native)' },
+				{ fr: 'Anglais (professionnel)', en: 'English (professional)' }
+			]
 		}
 	] as StackGroup[],
 	site: { fr: 'Ce site', en: 'This site' },

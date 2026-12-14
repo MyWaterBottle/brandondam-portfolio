@@ -4,7 +4,8 @@
 	import Nav from '$lib/components/Nav.svelte';
 	import Hero from '$lib/components/Hero.svelte';
 	import CaseStudy from '$lib/components/CaseStudy.svelte';
-	import Topology from '$lib/components/Topology.svelte';
+	import Experience from '$lib/components/Experience.svelte';
+	import Homelab from '$lib/components/Homelab.svelte';
 	import Pipeline from '$lib/components/Pipeline.svelte';
 	import StackWall from '$lib/components/StackWall.svelte';
 	import Contact from '$lib/components/Contact.svelte';
@@ -34,7 +35,8 @@
 <main id="top">
 	<Hero />
 	<CaseStudy />
-	<Topology />
+	<Experience />
+	<Homelab />
 	<Pipeline />
 	<StackWall />
 	<Contact />

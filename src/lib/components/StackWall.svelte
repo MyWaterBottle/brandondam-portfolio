@@ -3,11 +3,10 @@
 	import { t } from '$lib/state/ui.svelte';
 </script>
 
-<section class="band band--elev" aria-labelledby="stack-title">
+<section id="stack" class="band band--elev" aria-labelledby="stack-title">
 	<div class="wrap">
 		<div class="section-head">
 			<p class="kicker" id="stack-title">{t(stack.kicker)}</p>
-			<p class="deck">{t(stack.line)}</p>
 		</div>
 
 		<div class="stack">
@@ -15,8 +14,8 @@
 				<div class="stackrow">
 					<span class="stacklabel">{t(group.label)}</span>
 					<div class="stackitems">
-						{#each group.items as item (item)}
-							<span class="chip">{item}</span>
+						{#each group.items as item (item.fr)}
+							<span class="chip">{t(item)}</span>
 						{/each}
 					</div>
 				</div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { pipeline, OWNCYCLE_REPO } from '$lib/content';
+	import { pipeline } from '$lib/content';
 	import { t } from '$lib/state/ui.svelte';
 
 	const nodes = pipeline.nodes;
@@ -107,7 +107,7 @@
 							<span class="ev-label">{t(pipeline.labels.proof)}</span>
 							<a
 								class="ev-proof"
-								href={OWNCYCLE_REPO}
+								href={node.proofUrl}
 								target="_blank"
 								rel="noreferrer noopener"
 							>
