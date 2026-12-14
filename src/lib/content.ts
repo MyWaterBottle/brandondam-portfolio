@@ -66,8 +66,8 @@ export const work = {
 			title: { fr: 'Planificateur de capacité', en: 'Capacity Planner' },
 			meta: { fr: 'Étude de cas sur demande', en: 'Case study on request' },
 			body: {
-				fr: 'Un outil interne en React et FastAPI pour répartir la charge de travail selon l’effort réel et les compétences requises. Le projet a commencé par une analyse sur six systèmes, y compris ce que l’outil ne devait pas remplacer.',
-				en: 'An internal workload planner in React and FastAPI that schedules work by real effort and required skills. Started with an analysis across six systems, including what the tool should not replace.'
+				fr: 'L’équipe évaluait la capacité à la main. J’ai fait la découverte sur six systèmes avec la direction, défini ce que l’outil ne devait pas remplacer, puis bâti un MVP fonctionnel en React et FastAPI ainsi que l’étude de cas.',
+				en: 'The team had no capacity tool and tracked room by hand. I ran discovery across six systems with leadership, defined what the tool shouldn’t replace, and built a working React and FastAPI MVP along with the case study.'
 			}
 		},
 		{
@@ -85,8 +85,8 @@ export const about = {
 	label: { fr: 'À propos', en: 'About' } as T,
 	paragraphs: [
 		{
-			fr: 'En ce moment, je travaille en implantation chez ADP Canada à Montréal. J’y ai cartographié de bout en bout un processus opérationnel accumulant des années de correctifs — le schéma a été approuvé et sert aujourd’hui de base à la refonte. J’ai aussi participé au pilote UAT Next Gen avec de vrais clients, en français et en anglais.',
-			en: 'Right now I work in implementation at ADP Canada in Montréal. I mapped an end-to-end workflow that had accumulated years of patchwork fixes — the diagram was approved and now guides the unit’s redesign. I also joined the Next Gen UAT pilot working directly with clients in French and English.'
+			fr: 'Chez ADP Canada à Montréal, mon rôle principal est en implantation, mais j’y mène aussi des projets transversaux : j’ai cartographié de bout en bout un processus hérité accumulant des années de correctifs (schéma approuvé servant aujourd’hui à la refonte), participé au pilote UAT Next Gen avec des clients bilingues, et servi de pont entre les équipes opérationnelles, produit et techniques.',
+			en: 'At ADP Canada in Montréal, my main role is implementation, though a lot of my proudest work happens across teams: I mapped an end-to-end legacy workflow weighed down by years of patchwork (now approved to guide the redesign), joined the Next Gen UAT pilot with bilingual clients, and act as a translator between operations, product, and technical teams.'
 		},
 		{
 			fr: 'Au quotidien, je travaille avec des outils IA pour planifier, coder et relire chaque diff avant de fusionner — le code public montre ma façon de faire.',
