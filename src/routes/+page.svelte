@@ -1,14 +1,10 @@
 <script lang="ts">
-	import { meta, footer } from '$lib/content';
+	import { about, meta } from '$lib/content';
 	import { ui } from '$lib/state/ui.svelte';
-	import Nav from '$lib/components/Nav.svelte';
+	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import Hero from '$lib/components/Hero.svelte';
-	import CaseStudy from '$lib/components/CaseStudy.svelte';
-	import Experience from '$lib/components/Experience.svelte';
-	import Homelab from '$lib/components/Homelab.svelte';
-	import Pipeline from '$lib/components/Pipeline.svelte';
-	import StackWall from '$lib/components/StackWall.svelte';
-	import Contact from '$lib/components/Contact.svelte';
+	import WorkIndex from '$lib/components/WorkIndex.svelte';
+	import SiteFooter from '$lib/components/SiteFooter.svelte';
 
 	const m = $derived(meta[ui.lang]);
 
@@ -16,7 +12,7 @@
 		document.documentElement.dataset.theme = ui.theme;
 		document.documentElement.lang = ui.lang === 'fr' ? 'fr-CA' : 'en-CA';
 		const metaTheme = document.getElementById('meta-theme');
-		if (metaTheme) metaTheme.setAttribute('content', ui.theme === 'light' ? '#fbfaf7' : '#0d0f12');
+		if (metaTheme) metaTheme.setAttribute('content', ui.theme === 'light' ? '#f7f4ee' : '#121210');
 	});
 </script>
 
@@ -30,20 +26,17 @@
 	<link rel="canonical" href="https://brandondam.dev/" />
 </svelte:head>
 
-<Nav />
+<SiteHeader />
 
 <main id="top">
 	<Hero />
-	<CaseStudy />
-	<Experience />
-	<Homelab />
-	<Pipeline />
-	<StackWall />
-	<Contact />
+	<WorkIndex />
+	<section class="section" id="about">
+		<h2 class="section-label">{about.label[ui.lang]}</h2>
+		{#each about.paragraphs as paragraph, i (i)}
+			<p class="about-p">{paragraph[ui.lang]}</p>
+		{/each}
+	</section>
 </main>
 
-<footer class="footer">
-	<div class="wrap">
-		<p>{footer}</p>
-	</div>
-</footer>
+<SiteFooter />
