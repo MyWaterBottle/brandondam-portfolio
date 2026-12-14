@@ -16,6 +16,7 @@
 					<p class="work-meta">{item.meta[ui.lang]}</p>
 				{/if}
 			</div>
+			<p class="work-stack">{item.stack}</p>
 			<p class="work-body">{item.body[ui.lang]}</p>
 			{#if item.links}
 				<p class="work-links">

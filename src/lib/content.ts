@@ -44,6 +44,8 @@ export interface WorkItem {
 	/** Right of the dotted leader: a link, a note, or a year. */
 	meta: T;
 	metaHref?: string;
+	/** Short, quiet tech stack line under the project title. */
+	stack: string;
 	/** Quiet links shown after the body. */
 	links?: WorkLink[];
 	body: T;
@@ -56,26 +58,29 @@ export const work = {
 			title: { fr: 'OwnCycle', en: 'OwnCycle' },
 			meta: { fr: 'owncycle.brandondam.dev ↗', en: 'owncycle.brandondam.dev ↗' },
 			metaHref: OWNCYCLE_URL,
+			stack: 'Next.js · React · TypeScript · Prisma · PostgreSQL',
 			links: [{ text: 'GitHub ↗', href: OWNCYCLE_REPO }],
 			body: {
-				fr: 'Application privée de suivi de cycle avec partage partenaire révocable. Développée et mise en production seul en Next.js, TypeScript, Prisma et PostgreSQL, avec chiffrement des notes privées, permissions côté serveur et tests automatisés.',
-				en: 'Private period tracker with optional, revocable partner sharing. Built and shipped solo with Next.js, TypeScript, Prisma, and PostgreSQL, with encrypted private notes, server-side permissions, and automated tests.'
+				fr: 'Application privée de suivi de cycle avec partage partenaire révocable. Développée et mise en production seul, avec chiffrement des notes privées, permissions côté serveur et tests automatisés.',
+				en: 'Private period tracker with optional, revocable partner sharing. Built and shipped solo, with encrypted private notes, server-side permissions, and automated tests.'
 			}
 		},
 		{
 			title: { fr: 'Planificateur de capacité', en: 'Capacity Planner' },
 			meta: { fr: 'Étude de cas sur demande', en: 'Case study on request' },
+			stack: 'React · TypeScript · FastAPI · Python · SQLite',
 			body: {
-				fr: 'L’équipe gérait la charge de travail à la main. J’ai mené l’analyse sur 6 systèmes avec la direction, produit l’étude de cas et bâti un MVP fonctionnel en React, TypeScript et FastAPI.',
-				en: 'The team tracked workload by hand. I ran discovery across 6 systems with leadership, put together the case study, and built a working React, TypeScript, and FastAPI MVP.'
+				fr: 'L’équipe gérait la charge de travail à la main. J’ai mené l’analyse sur 6 systèmes avec la direction, produit l’étude de cas et bâti un MVP fonctionnel.',
+				en: 'The team tracked workload by hand. I ran discovery across 6 systems with leadership, put together the case study, and built a working MVP.'
 			}
 		},
 		{
 			title: { fr: 'Dwella', en: 'Dwella' },
 			meta: { fr: 'Concordia · 2025', en: 'Concordia · 2025' },
+			stack: 'React · Node.js · Express · PostgreSQL · Docker',
 			body: {
-				fr: 'Projet de fin d’études en génie logiciel à Concordia. J’ai dirigé une équipe de 11 personnes jusqu’à la mise en production : planification, revues de code et développement full stack en React, Node.js et PostgreSQL.',
-				en: 'Software engineering capstone at Concordia. I led a team of 11 to a production release: sprint planning, code reviews, and full stack development in React, Node.js, and PostgreSQL.'
+				fr: 'Projet de fin d’études en génie logiciel à Concordia. J’ai dirigé une équipe de 11 personnes jusqu’à la mise en production : planification, revues de code et développement full stack.',
+				en: 'Software engineering capstone at Concordia. I led a team of 11 to a production release: sprint planning, code reviews, and full stack development.'
 			}
 		}
 	] as WorkItem[]
