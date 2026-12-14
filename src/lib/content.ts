@@ -89,8 +89,8 @@ export const about = {
 			en: 'At ADP Canada in Montréal, I implement clients across 3 payroll platforms. Alongside my main role, I take on cross-team projects: I mapped a complex operational workflow end to end (the approved diagram now guides the unit’s redesign), joined the Next Gen UAT pilot with 4 bilingual clients, and regularly bridge field teams, operations, and product.'
 		},
 		{
-			fr: 'Diplômé en génie logiciel de l’Université Concordia (2025) et bilingue français/anglais. J’aime bâtir des produits simples, fiables et faciles à maintenir, de l’idée initiale jusqu’à la mise en production.',
-			en: 'Software Engineering graduate from Concordia University (2025), bilingual in French and English. I like building simple, reliable, maintainable software from the initial idea through to production.'
+			fr: 'Diplômé en génie logiciel de l’Université Concordia (2025) et bilingue français/anglais. En dehors du travail, j’aime expérimenter et bâtir pour mes propres besoins, des serveurs maison jusqu’à l’hébergement et aux petits plugins Minecraft.',
+			en: 'Software Engineering graduate from Concordia University (2025), bilingual in French and English. Outside of work, I like tinkering and building things for my own needs, from home servers to hosting and writing small Minecraft plugins.'
 		}
 	] as T[]
 };
