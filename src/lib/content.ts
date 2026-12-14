@@ -28,7 +28,6 @@ export const meta: Record<Lang, { title: string; description: string }> = {
 
 export const hero = {
 	greeting: { fr: 'Salut, je suis Brandon.', en: 'Hi, I’m Brandon.' } as T,
-	status: { fr: 'Montréal · [x] Disponible', en: 'Montréal · [x] Open to roles' } as T,
 	intro: {
 		fr: 'Développeur full stack à Montréal. Je construis des applications web complètes en TypeScript, React, Node et PostgreSQL — simples, fiables et en production.',
 		en: 'Full stack developer in Montréal. I build complete web applications in TypeScript, React, Node, and PostgreSQL — simple, reliable, and running in production.'
@@ -103,6 +102,5 @@ export const about = {
 export const colophon = {
 	email: EMAIL,
 	cv: { fr: 'CV (PDF)', en: 'CV (PDF)' } as T,
-	github: { text: 'GitHub ↗', href: GITHUB_URL },
-	city: 'Montréal'
+	github: { text: 'GitHub ↗', href: GITHUB_URL }
 };
