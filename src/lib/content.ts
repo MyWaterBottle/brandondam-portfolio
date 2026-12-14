@@ -17,20 +17,20 @@ export const meta: Record<Lang, { title: string; description: string }> = {
 	fr: {
 		title: 'Brandon Dam · Développeur full stack · Montréal',
 		description:
-			'Développeur full stack à Montréal. Je construis des applications web complètes en TypeScript, React, Node et PostgreSQL — simples, fiables et en production.'
+			'Développeur full stack à Montréal. Je conçois et mets en production des applications web complètes en TypeScript, React, Node.js et PostgreSQL.'
 	},
 	en: {
 		title: 'Brandon Dam · Full stack developer · Montréal',
 		description:
-			'Full stack developer in Montréal. I build complete web applications in TypeScript, React, Node, and PostgreSQL — simple, reliable, and running in production.'
+			'Full stack developer in Montréal. I design and ship complete web applications in TypeScript, React, Node.js, and PostgreSQL.'
 	}
 };
 
 export const hero = {
 	greeting: { fr: 'Salut, je suis Brandon.', en: 'Hi, I’m Brandon.' } as T,
 	intro: {
-		fr: 'Développeur full stack à Montréal. Je construis des applications web complètes en TypeScript, React, Node et PostgreSQL — simples, fiables et en production.',
-		en: 'Full stack developer in Montréal. I build complete web applications in TypeScript, React, Node, and PostgreSQL — simple, reliable, and running in production.'
+		fr: 'Développeur full stack à Montréal. Je conçois et mets en production des applications web complètes en TypeScript, React, Node.js et PostgreSQL.',
+		en: 'Full stack developer in Montréal. I design and ship complete web applications in TypeScript, React, Node.js, and PostgreSQL.'
 	} as T
 };
 
@@ -58,24 +58,24 @@ export const work = {
 			metaHref: OWNCYCLE_URL,
 			links: [{ text: 'GitHub ↗', href: OWNCYCLE_REPO }],
 			body: {
-				fr: 'Une app privée de suivi de cycle avec partage partenaire révocable. Les permissions sont vérifiées côté serveur, les notes privées sont chiffrées au repos et chaque changement passe par des tests automatisés et la CI.',
-				en: 'A private period tracker with optional, revocable partner sharing. Permissions are enforced on the server, private notes are encrypted at rest, and every change runs through automated tests and CI.'
+				fr: 'Application privée de suivi de cycle avec partage partenaire révocable. Développée et mise en production seul en Next.js, TypeScript, Prisma et PostgreSQL, avec chiffrement des notes privées, permissions côté serveur et tests automatisés.',
+				en: 'Private period tracker with optional, revocable partner sharing. Built and shipped solo with Next.js, TypeScript, Prisma, and PostgreSQL, with encrypted private notes, server-side permissions, and automated tests.'
 			}
 		},
 		{
 			title: { fr: 'Planificateur de capacité', en: 'Capacity Planner' },
 			meta: { fr: 'Étude de cas sur demande', en: 'Case study on request' },
 			body: {
-				fr: 'L’équipe évaluait la capacité à la main. J’ai fait la découverte sur six systèmes avec la direction, défini ce que l’outil ne devait pas remplacer, puis bâti un MVP fonctionnel en React et FastAPI ainsi que l’étude de cas.',
-				en: 'The team had no tool and tracked workload by hand. I ran discovery across six systems with leadership, defined what the tool shouldn’t replace, and built a working React and FastAPI MVP along with the case study.'
+				fr: 'L’équipe gérait la charge de travail à la main. J’ai mené l’analyse sur 6 systèmes avec la direction, produit l’étude de cas et bâti un MVP fonctionnel en React et FastAPI.',
+				en: 'The team tracked workload by hand. I ran discovery across 6 systems with leadership, put together the case study, and built a working React and FastAPI MVP.'
 			}
 		},
 		{
 			title: { fr: 'Dwella', en: 'Dwella' },
 			meta: { fr: 'Concordia · 2025', en: 'Concordia · 2025' },
 			body: {
-				fr: 'Projet de fin d’études en génie logiciel où j’ai mené une équipe de 11 personnes jusqu’à la mise en production — planification, revues de code et développement full stack en React, Node et PostgreSQL.',
-				en: 'Software engineering capstone where I led a team of 11 to a production release — planning, code reviews, and full stack development in React, Node, and PostgreSQL.'
+				fr: 'Projet de fin d’études en génie logiciel à Concordia. J’ai dirigé une équipe de 11 personnes jusqu’à la mise en production : planification, revues de code et développement full stack en React, Node.js et PostgreSQL.',
+				en: 'Software engineering capstone at Concordia. I led a team of 11 to a production release: sprint planning, code reviews, and full stack development in React, Node.js, and PostgreSQL.'
 			}
 		}
 	] as WorkItem[]
@@ -85,16 +85,12 @@ export const about = {
 	label: { fr: 'À propos', en: 'About' } as T,
 	paragraphs: [
 		{
-			fr: 'Chez ADP Canada à Montréal, mon rôle principal est en implantation, mais j’y mène aussi des projets transversaux : j’ai cartographié de bout en bout un processus hérité accumulant des années de correctifs (schéma approuvé servant aujourd’hui à la refonte), participé au pilote UAT Next Gen avec des clients bilingues, et servi de pont entre les équipes opérationnelles, produit et techniques.',
-			en: 'At ADP Canada in Montréal, my main role is implementation, though a lot of my proudest work happens across teams: I mapped an end-to-end legacy workflow weighed down by years of patchwork (now approved to guide the redesign), joined the Next Gen UAT pilot with bilingual clients, and act as a translator between operations, product, and technical teams.'
+			fr: 'Chez ADP Canada à Montréal, j’implante des clients sur 3 plateformes de paie. En parallèle, je prends en charge des projets transversaux : j’ai cartographié de bout en bout un processus opérationnel complexe (le schéma approuvé guide maintenant la refonte de l’unité), participé au pilote UAT Next Gen avec 4 clients bilingues, et je fais régulièrement le pont entre le terrain, les opérations et l’équipe produit.',
+			en: 'At ADP Canada in Montréal, I implement clients across 3 payroll platforms. Alongside my main role, I take on cross-team projects: I mapped a complex operational workflow end to end (the approved diagram now guides the unit’s redesign), joined the Next Gen UAT pilot with 4 bilingual clients, and regularly bridge field teams, operations, and product.'
 		},
 		{
-			fr: 'Au quotidien, je travaille avec des outils IA pour planifier, coder et relire chaque diff avant de fusionner — le code public montre ma façon de faire.',
-			en: 'Day to day, I use AI coding tools to plan, build, and review every diff before merging — the public code speaks for itself.'
-		},
-		{
-			fr: 'En dehors du travail, j’administre un petit serveur Linux avec Docker pour une douzaine de proches, avec des sauvegardes testées et aucun port d’admin public.',
-			en: 'Outside of work, I run a small Linux and Docker server setup for about a dozen people, with tested backups and no public admin ports.'
+			fr: 'Diplômé en génie logiciel de l’Université Concordia (2025) et bilingue français/anglais. J’aime bâtir des produits simples, fiables et faciles à maintenir, de l’idée initiale jusqu’à la mise en production.',
+			en: 'Software Engineering graduate from Concordia University (2025), bilingual in French and English. I like building simple, reliable, maintainable software from the initial idea through to production.'
 		}
 	] as T[]
 };
