@@ -67,7 +67,7 @@ export const work = {
 			meta: { fr: 'Étude de cas sur demande', en: 'Case study on request' },
 			body: {
 				fr: 'L’équipe évaluait la capacité à la main. J’ai fait la découverte sur six systèmes avec la direction, défini ce que l’outil ne devait pas remplacer, puis bâti un MVP fonctionnel en React et FastAPI ainsi que l’étude de cas.',
-				en: 'The team had no capacity tool and tracked room by hand. I ran discovery across six systems with leadership, defined what the tool shouldn’t replace, and built a working React and FastAPI MVP along with the case study.'
+				en: 'The team had no tool and tracked workload by hand. I ran discovery across six systems with leadership, defined what the tool shouldn’t replace, and built a working React and FastAPI MVP along with the case study.'
 			}
 		},
 		{
