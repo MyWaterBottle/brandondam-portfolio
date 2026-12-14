@@ -66,8 +66,8 @@ export const work = {
 			title: { fr: 'Planificateur de capacité', en: 'Capacity Planner' },
 			meta: { fr: 'Étude de cas sur demande', en: 'Case study on request' },
 			body: {
-				fr: 'L’équipe gérait la charge de travail à la main. J’ai mené l’analyse sur 6 systèmes avec la direction, produit l’étude de cas et bâti un MVP fonctionnel en React et FastAPI.',
-				en: 'The team tracked workload by hand. I ran discovery across 6 systems with leadership, put together the case study, and built a working React and FastAPI MVP.'
+				fr: 'L’équipe gérait la charge de travail à la main. J’ai mené l’analyse sur 6 systèmes avec la direction, produit l’étude de cas et bâti un MVP fonctionnel en React, TypeScript et FastAPI.',
+				en: 'The team tracked workload by hand. I ran discovery across 6 systems with leadership, put together the case study, and built a working React, TypeScript, and FastAPI MVP.'
 			}
 		},
 		{
