@@ -23,6 +23,11 @@ export interface PipelineNode {
 	proofUrl: string;
 }
 
+export interface PipelinePrinciple {
+	slug: string;
+	body: T;
+}
+
 export interface CaseProof {
 	label: string;
 	url: string;
@@ -165,16 +170,12 @@ export const mock = {
 export const pipeline = {
 	kicker: { fr: 'Workflow IA', en: 'AI workflow' },
 	title: {
-		fr: 'Six étapes entre une idée et un merge',
-		en: 'Six steps from an idea to a merge'
+		fr: 'Des règles nées d’échecs réels',
+		en: 'Rules grown from real failures'
 	},
 	deck: {
-		fr: 'Chaque étape suit une règle écrite. Clique sur une étape pour la voir.',
-		en: 'Every step follows a written rule. Click a step to see it.'
-	},
-	note: {
-		fr: 'Chaque défaut trouvé par la revue IA devient une règle écrite dans docs/ai-log.md.',
-		en: 'Every defect found by the AI review becomes a written rule in docs/ai-log.md.'
+		fr: 'L’objectif n’est pas d’écrire plus de code : c’est de livrer du code qui survit à la code review.',
+		en: 'The goal isn’t more code: it’s code that survives review.'
 	},
 	labels: {
 		rule: { fr: 'Règle', en: 'Rule' },
@@ -247,8 +248,8 @@ export const pipeline = {
 			name: { fr: 'Revue croisée', en: 'Cross-review' },
 			sub: { fr: 'second modèle', en: 'second model' },
 			rule: {
-				fr: 'Implémentation dans OpenCode, revue de diff dans Antigravity.',
-				en: 'Implementation in OpenCode, diff review in Antigravity.'
+				fr: 'Implémentation dans OpenCode, puis revue de diff dans un second modèle (Google Antigravity) pour challenger le code avant le merge.',
+				en: 'Build in OpenCode, then adversarial diff review in a second model (Google Antigravity) before merge.'
 			},
 			blocks: {
 				fr: 'Un audit fait par le modèle qui a écrit le code, seul.',
@@ -262,8 +263,8 @@ export const pipeline = {
 			name: { fr: 'CI', en: 'CI' },
 			sub: { fr: 'exit 2 / exit 1', en: 'exit 2 / exit 1' },
 			rule: {
-				fr: 'exit 2 = problème bloquant. exit 1 = l’outil n’a pas tourné.',
-				en: 'exit 2 = blocking finding. exit 1 = the tool could not run.'
+				fr: 'exit 2 = problème bloquant. exit 1 = l’outil n’a pas tourné. Vérifié sur l’artefact réel, jamais sur un simple "ça compile".',
+				en: 'exit 2 = blocking finding. exit 1 = tool failed to run. Verified against the real artifact, never just "it compiles".'
 			},
 			blocks: {
 				fr: 'Un échec d’outil qui passe pour un succès.',
@@ -272,7 +273,55 @@ export const pipeline = {
 			proof: { fr: 'docs/ai-log.md', en: 'docs/ai-log.md' },
 			proofUrl: OWNCYCLE_PROOF.aiLog
 		}
-	] as PipelineNode[]
+	] as PipelineNode[],
+	principles: {
+		label: { fr: 'Principes', en: 'Principles' },
+		items: [
+			{
+				slug: 'rules-from-failures',
+				body: {
+					fr: 'Les règles ne sont pas écrites d’avance : chaque erreur d’IA trouvée devient une règle datée dans docs/ai-log.md.',
+					en: 'Rules aren’t written up front: every AI defect caught becomes a dated rule in docs/ai-log.md.'
+				}
+			},
+			{
+				slug: 'verify-real-artifact',
+				body: {
+					fr: 'Un build vert ne prouve rien : tests sur un vrai PostgreSQL, logs de prod et restores testés en conditions réelles.',
+					en: 'A green build proves nothing: tests against real PostgreSQL, production logs, and tested restore drills.'
+				}
+			},
+			{
+				slug: 'no-same-model-audit',
+				body: {
+					fr: 'Le modèle qui écrit le code n’est jamais la seule barrière : chaque diff passe par un second modèle.',
+					en: 'The model that writes the code is never the only gate: every diff goes through a second model.'
+				}
+			},
+			{
+				slug: 'fail-closed-ci',
+				body: {
+					fr: 'Un outil de revue en panne (exit 1) ne passe jamais pour un succès — séparé d’un problème bloquant (exit 2).',
+					en: 'A crashed review tool (exit 1) never passes as green, kept distinct from a blocking finding (exit 2).'
+				}
+			},
+			{
+				slug: 'explain-before-done',
+				body: {
+					fr: 'Une tâche n’est terminée que lorsque je peux expliquer chaque décision sans notes.',
+					en: 'A task is only done when I can explain every decision out loud without notes.'
+				}
+			}
+		] as PipelinePrinciple[]
+	},
+	ceiling: {
+		body: {
+			fr: 'Périmètre honnête : ce sont des workflows d’agents avec garde-fous, pas un framework d’agents. Inspiré par des approches publiques axées sur la vérification (comme pstack).',
+			en: 'Honest scope: these are agent workflows with guardrails, not an agent framework. Inspired by public verification-first workflows (like pstack).'
+		},
+		proof: { fr: 'docs/ai-log.md', en: 'docs/ai-log.md' },
+		proofUrl: OWNCYCLE_PROOF.aiLog
+	}
 };
 
 export const owncycle = {

@@ -1107,8 +1107,108 @@
 		border-color: color-mix(in oklab, var(--signal) 45%, var(--line-hi));
 	}
 
-	.pipe-note {
+	/* Named principles (pstack-style scannable list) ------------------- */
+
+	.principles {
+		margin-top: 40px;
+		overflow: hidden;
+	}
+
+	.principles-label {
+		margin: 0;
+		padding: 13px 18px;
+		border-bottom: 1px solid var(--line);
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-3);
+	}
+
+	.principles-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	@media (min-width: 768px) {
+		.principles-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.principle {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+		padding: 14px 18px;
+		border-top: 1px solid var(--line);
+	}
+
+	.principle:first-child {
+		border-top: 0;
+	}
+
+	@media (min-width: 768px) {
+		.principle:nth-child(-n + 2) {
+			border-top: 0;
+		}
+
+		.principle:nth-child(even) {
+			border-left: 1px solid var(--line);
+		}
+
+		.principle:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.principle-slug {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		color: var(--signal);
+	}
+
+	.principle-body {
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--text-2);
+		margin: 0;
+	}
+
+	/* Honest ceiling ---------------------------------------------------- */
+
+	.ceiling {
 		margin-top: 28px;
+		padding: 13px 16px;
+		border-radius: 10px;
+		border: 1px dashed var(--line-hi);
+		background: var(--bg);
+	}
+
+	.ceiling-body {
+		font-size: 0.8125rem;
+		line-height: 1.6;
+		color: var(--text-2);
+		margin: 0;
+	}
+
+	.ceiling-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-left: 6px;
+		color: var(--signal);
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-decoration: none;
+		border-bottom: 1px solid color-mix(in oklab, var(--signal) 30%, transparent);
+		padding-bottom: 1px;
+	}
+
+	.ceiling-link:hover {
+		border-bottom-color: var(--signal);
 	}
 
 	/* Evidence panel ---------------------------------------------------- */

@@ -120,6 +120,30 @@
 			</div>
 		</div>
 
-		<p class="body pipe-note">{t(pipeline.note)}</p>
+		<div class="principles tile">
+			<p class="principles-label">{t(pipeline.principles.label)}</p>
+			<div class="principles-grid">
+				{#each pipeline.principles.items as principle (principle.slug)}
+					<div class="principle">
+						<span class="principle-slug">{principle.slug}</span>
+						<p class="principle-body">{t(principle.body)}</p>
+					</div>
+				{/each}
+			</div>
+		</div>
+
+		<div class="ceiling">
+			<p class="ceiling-body">
+				{t(pipeline.ceiling.body)}
+				<a
+					class="ceiling-link"
+					href={pipeline.ceiling.proofUrl}
+					target="_blank"
+					rel="noreferrer noopener"
+				>
+					{t(pipeline.ceiling.proof)}<span aria-hidden="true">↗</span>
+				</a>
+			</p>
+		</div>
 	</div>
 </section>
