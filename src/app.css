@@ -57,9 +57,6 @@
 		line-height: 1.65;
 		-webkit-font-smoothing: antialiased;
 		text-rendering: optimizeLegibility;
-		transition:
-			background-color 200ms var(--ease-out),
-			color 200ms var(--ease-out);
 	}
 
 	p {

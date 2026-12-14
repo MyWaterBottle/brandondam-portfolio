@@ -28,7 +28,7 @@
 
 <SiteHeader />
 
-<main id="top">
+<main id="top" class="wrap">
 	<Hero />
 	<WorkIndex />
 	<section class="section" id="about">

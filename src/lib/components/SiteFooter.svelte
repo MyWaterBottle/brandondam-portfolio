@@ -31,7 +31,7 @@
 			<span class="sep" aria-hidden="true">·</span>
 			<a href={cv()}>{colophon.cv[ui.lang]}</a>
 			<span class="sep" aria-hidden="true">·</span>
-			<a href={colophon.github.href}>{colophon.github.text}</a>
+			<a href={colophon.github.href} target="_blank" rel="noreferrer noopener">{colophon.github.text}</a>
 		</p>
 		<p class="clock">
 			{clock ? `${colophon.city} · ${clock}` : colophon.city}
