@@ -58,7 +58,7 @@ export const work = {
 			title: { fr: 'OwnCycle', en: 'OwnCycle' },
 			meta: { fr: 'owncycle.brandondam.dev ↗', en: 'owncycle.brandondam.dev ↗' },
 			metaHref: OWNCYCLE_URL,
-			stack: 'Next.js · React · TypeScript · Prisma · PostgreSQL',
+			stack: 'Next.js · React · TypeScript · Prisma · PostgreSQL · Vercel',
 			links: [{ text: 'GitHub ↗', href: OWNCYCLE_REPO }],
 			body: {
 				fr: 'Application privée de suivi de cycle avec partage partenaire révocable. Développée et mise en production seul, avec chiffrement des notes privées, permissions côté serveur et tests automatisés.',
