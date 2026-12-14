@@ -17,20 +17,20 @@ export const meta: Record<Lang, { title: string; description: string }> = {
 	fr: {
 		title: 'Brandon Dam · Développeur full stack · Montréal',
 		description:
-			'Développeur full stack à Montréal. Je conçois et mets en production des applications web complètes en TypeScript, React, Node.js et PostgreSQL.'
+			'Développeur full stack à Montréal. Je conçois et mets en production des applications web, de l’idée initiale jusqu’au déploiement.'
 	},
 	en: {
 		title: 'Brandon Dam · Full stack developer · Montréal',
 		description:
-			'Full stack developer in Montréal. I design and ship complete web applications in TypeScript, React, Node.js, and PostgreSQL.'
+			'Full stack developer in Montréal. I design and ship web applications from initial idea through to production.'
 	}
 };
 
 export const hero = {
 	greeting: { fr: 'Salut, je suis Brandon.', en: 'Hi, I’m Brandon.' } as T,
 	intro: {
-		fr: 'Développeur full stack à Montréal. Je conçois et mets en production des applications web complètes en TypeScript, React, Node.js et PostgreSQL.',
-		en: 'Full stack developer in Montréal. I design and ship complete web applications in TypeScript, React, Node.js, and PostgreSQL.'
+		fr: 'Développeur full stack à Montréal. Je conçois et mets en production des applications web, de l’idée initiale jusqu’au déploiement.',
+		en: 'Full stack developer in Montréal. I design and ship web applications from initial idea through to production.'
 	} as T
 };
 
@@ -58,7 +58,7 @@ export const work = {
 			title: { fr: 'OwnCycle', en: 'OwnCycle' },
 			meta: { fr: 'owncycle.brandondam.dev ↗', en: 'owncycle.brandondam.dev ↗' },
 			metaHref: OWNCYCLE_URL,
-			stack: 'Next.js · React · TypeScript · Prisma · PostgreSQL · Vercel',
+			stack: 'Next.js · TypeScript · PostgreSQL',
 			links: [{ text: 'GitHub ↗', href: OWNCYCLE_REPO }],
 			body: {
 				fr: 'Application privée de suivi de cycle avec partage partenaire révocable. Développée et mise en production seul, avec chiffrement des notes privées, permissions côté serveur et tests automatisés.',
@@ -68,7 +68,7 @@ export const work = {
 		{
 			title: { fr: 'Planificateur de capacité', en: 'Capacity Planner' },
 			meta: { fr: 'Étude de cas sur demande', en: 'Case study on request' },
-			stack: 'React · TypeScript · FastAPI · Python · SQLite',
+			stack: 'React · TypeScript · FastAPI · SQLite',
 			body: {
 				fr: 'L’équipe gérait la charge de travail à la main. J’ai mené l’analyse sur 6 systèmes avec la direction, produit l’étude de cas et bâti un MVP fonctionnel.',
 				en: 'The team tracked workload by hand. I ran discovery across 6 systems with leadership, put together the case study, and built a working MVP.'
@@ -77,7 +77,7 @@ export const work = {
 		{
 			title: { fr: 'Dwella', en: 'Dwella' },
 			meta: { fr: 'Concordia · 2025', en: 'Concordia · 2025' },
-			stack: 'React · Node.js · Express · PostgreSQL · Docker',
+			stack: 'React · Node.js · Express · PostgreSQL',
 			body: {
 				fr: 'Projet de fin d’études en génie logiciel à Concordia. J’ai dirigé une équipe de 11 personnes jusqu’à la mise en production : planification, revues de code et développement full stack.',
 				en: 'Software engineering capstone at Concordia. I led a team of 11 to a production release: sprint planning, code reviews, and full stack development.'
